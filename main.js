@@ -1,0 +1,115 @@
+import * as THREE from 'three';
+import { OrbitControls } from './vendor/OrbitControls.js';
+import { STLLoader } from './vendor/STLLoader.js';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+
+const stage = document.getElementById('stage'), hint = document.getElementById('hint');
+const DIM = {
+  keychain: { w: 45.9, h: 58.6, title: '4.6 × 5 cm', note: '連埋頂部個耳仔高 5.9 cm，厚 4 mm。' },
+  keychain_english: { w: 45.9, h: 64.5, title: '4.6 × 5.6 cm', note: '連埋頂部個耳仔高 6.5 cm，厚 4 mm。英文原本細到印唔到，所以放大咗，字嘅位置照原 logo。' },
+};
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+stage.prepend(renderer.domElement);
+renderer.domElement.setAttribute('aria-label', '鎖匙扣 3D 模型');
+
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(28, 1, 1, 1000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.enablePan = false;
+controls.minDistance = 70; controls.maxDistance = 420;
+
+const key = new THREE.DirectionalLight(0xffffff, 2.2);
+key.position.set(-45, 70, 110); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.normalBias = 0.05; key.shadow.radius = 3;
+Object.assign(key.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 10, far: 300 });
+scene.add(key);
+
+const matBlack = new THREE.MeshStandardMaterial({ color: 0x0d0d0e, roughness: 0.5, metalness: 0 });
+const matGlow = new THREE.MeshStandardMaterial({ color: 0xeef0df, roughness: 0.6, emissive: 0xa9f5c4, emissiveIntensity: 0 });
+const matRing = new THREE.MeshStandardMaterial({ color: 0xc9ccd0, roughness: 0.22, metalness: 1 });
+
+// blurred copy of the glowing shape: light spilling around it when the room is dark
+function halo(rings, z) {
+  const c = document.createElement('canvas'), K = 8, W = 90, H = 110; c.width = W * K; c.height = H * K;
+  const g = c.getContext('2d');
+  g.shadowColor = '#8fecb2'; g.shadowOffsetX = 5000; g.fillStyle = '#fff';
+  for (const [blur, a] of [[12, 0.45], [44, 0.6]]) {
+    g.shadowBlur = blur; g.globalAlpha = a; g.beginPath();
+    for (const r of rings) r.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo']((x + W / 2) * K - 5000, (H / 2 - y) * K));
+    g.fill('evenodd');
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
+  m.position.z = z;
+  return m;
+}
+const loader = new STLLoader(), models = {};
+async function load(v, rings) {
+  const [b, g] = await Promise.all(['base', 'text'].map(p => loader.loadAsync(`files/${v}_${p}.stl`)));
+  const grp = new THREE.Group();
+  for (const [geo, mat] of [[b, 'base'], [g, 'text']]) {
+    geo.translate(0, 0, -2);
+    const m = new THREE.Mesh(geo, matBlack); grp.userData[mat] = m; m.castShadow = m.receiveShadow = true; grp.add(m);
+  }
+  // split ring, 25 mm outside, through the 5 mm hole
+  const y = DIM[v].h / 2 - 5.5;
+  for (const dz of [-0.45, 0.45]) {
+    const r = new THREE.Mesh(new THREE.TorusGeometry(11.6, 0.8, 16, 96), matRing);
+    r.position.set(dz, y + 11.4, 0); r.rotation.y = Math.PI / 2; r.castShadow = true; grp.add(r);
+  }
+  grp.userData.halo = { black: halo(rings.text, 0.46), white: halo(rings.plate, 0) };
+  grp.add(...Object.values(grp.userData.halo)); grp.visible = false;
+  scene.add(grp); models[v] = grp;
+}
+
+let current = 'keychain', colour = 'black', dark = 0, darkTarget = 0, idle = true, t0 = performance.now();
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame() {
+  const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+  const usable = 1 - 190 / h, half = Math.tan(THREE.MathUtils.degToRad(14));
+  const tall = DIM[current].h + 14, d = Math.max(tall / 2 / half / usable, 58 / 2 / half / camera.aspect);
+  camera.setViewOffset(w, h, 0, 8, w, h);
+  camera.updateProjectionMatrix();
+  const dir = camera.position.lengthSq() ? camera.position.clone().sub(controls.target).normalize() : new THREE.Vector3(-0.42, 0.12, 1).normalize();
+  controls.target.set(0, 5, 0); camera.position.copy(dir.multiplyScalar(d)).add(controls.target); controls.update();
+}
+function show(v, c) {
+  current = v; colour = c;
+  for (const k in models) {
+    const u = models[k].userData, black = c === 'black'; models[k].visible = k === v;
+    u.base.material = black ? matBlack : matGlow; u.text.material = black ? matGlow : matBlack;
+    u.halo.black.visible = black; u.halo.white.visible = !black;
+  }
+  document.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c));
+  document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  document.getElementById('dim').textContent = DIM[v].title; document.getElementById('dimnote').textContent = DIM[v].note;
+  frame();
+}
+document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => show(b.dataset.v, colour)));
+document.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => show(current, b.dataset.c)));
+const light = document.getElementById('light');
+light.addEventListener('click', () => {
+  darkTarget = darkTarget ? 0 : 1; document.documentElement.classList.toggle('off', !!darkTarget);
+  light.setAttribute('aria-pressed', !!darkTarget); light.textContent = darkTarget ? '開返燈' : '熄燈睇夜光';
+});
+controls.addEventListener('start', () => { idle = false; hint.style.opacity = 0; });
+new ResizeObserver(frame).observe(stage);
+
+function tick(now) {
+  dark += (darkTarget - dark) * 0.09;
+  key.intensity = 2.2 * (1 - dark) + 0.05 * dark; scene.environmentIntensity = 0.75 * (1 - dark) + 0.05 * dark;
+  matGlow.emissiveIntensity = dark * 1.15;
+  const m = models[current];
+  if (m) { m.userData.halo[colour].material.opacity = dark * 0.85; m.rotation.y = idle && !calm ? Math.sin((now - t0) / 1900) * 0.38 : m.rotation.y * 0.94; }
+  controls.update(); renderer.render(scene, camera); requestAnimationFrame(tick);
+}
+try {
+  const o = await (await fetch('outline.json')).json();
+  await Promise.all(Object.keys(DIM).map(v => load(v, o[v])));
+  hint.textContent = '用手指拖住轉，兩隻手指縮放'; show('keychain', 'black'); requestAnimationFrame(tick);
+} catch (e) { hint.textContent = '模型載入唔到，請重新整理個網頁。'; console.error(e); }
