@@ -8,7 +8,9 @@ const DIM = {
   keychain: { w: 45.9, h: 58.6, title: '4.6 × 5 cm', note: '連埋頂部個耳仔高 5.9 cm，厚 4 mm。' },
   keychain_english: { w: 45.9, h: 64.5, title: '4.6 × 5.6 cm', note: '連埋頂部個耳仔高 6.5 cm，厚 4 mm。英文原本細到印唔到，所以放大咗，字嘅位置照原 logo。' },
 };
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
+catch (e) { hint.textContent = '呢個瀏覽器開唔到 3D，請用 Safari 或者 Chrome 打開。'; throw e; }
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.shadowMap.enabled = true;
