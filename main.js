@@ -81,9 +81,9 @@ let current = 'keychain', colour = 'black', back = signPage, count = 3, turn = s
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame() {
   const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
-  const usable = 1 - (signPage ? 210 : 250) / h, half = Math.tan(THREE.MathUtils.degToRad(14));
+  const usable = 1 - (signPage ? 275 : 250) / h, half = Math.tan(THREE.MathUtils.degToRad(14));
   const tall = DIM[current].h + 14, d = Math.max(tall / 2 / half / usable, 58 / 2 / half / camera.aspect);
-  camera.setViewOffset(w, h, 0, signPage ? 4 : 30, w, h);
+  camera.setViewOffset(w, h, 0, signPage ? 22 : 30, w, h);
   camera.updateProjectionMatrix();
   const dir = camera.position.lengthSq() ? camera.position.clone().sub(controls.target).normalize() : new THREE.Vector3(-0.42, 0.12, 1).normalize();
   controls.target.set(0, 5, 0); camera.position.copy(dir.multiplyScalar(d)).add(controls.target); controls.update();
