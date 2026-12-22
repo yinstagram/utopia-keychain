@@ -12,6 +12,9 @@ const DIM = {
   keychain: { w: 45.9, h: 58.6, title: '4.6 × 5 cm', note: '連埋頂部個耳仔高 5.9 cm，厚 4 mm。' },
   keychain_english: { w: 45.9, h: 64.5, title: '4.6 × 5.6 cm', note: '連埋頂部個耳仔高 6.5 cm，厚 4 mm。英文原本細到印唔到，所以放大咗，字嘅位置照原 logo。' },
 };
+// the two tag versions share the plain keychain's front; r, h: tag size, d: depth of frame + lid behind the plate
+const TAG = { itag: { d: 9.5, r: 19.3, long: 1.036, h: 7.3, files: 'keychain_itag' }, micflip: { d: 10.6, r: 16, long: 1, h: 8.4, files: 'keychain_tracker' } };
+for (const k in TAG) DIM[k] = { w: 45.9, h: 58.6 };
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
 catch (e) { hint.textContent = '呢個瀏覽器開唔到 3D，請用 Safari 或者 Chrome 打開。'; throw e; }
@@ -56,16 +59,17 @@ function halo(rings, z, soft = 1) {
   return m;
 }
 const loader = new STLLoader(), models = {};
-async function load(v, rings, sig) {
+async function load(key, rings, sig) {
+  const T = TAG[key], v = T ? 'keychain' : key;
   const [b, g, ...sg] = await Promise.all(['base', 'text', 'sig3', 'sig4', 'sig5'].map(p => loader.loadAsync(`files/${v}_${p}.stl`)));
-  const grp = new THREE.Group(), front = new THREE.Group(), rear = new THREE.Group(), LID = trackerPage ? 10.6 : 0;
-  if (trackerPage) {
-    const [f, l] = await Promise.all(['frame', 'lid'].map(p => loader.loadAsync(`files/${v}_tracker_${p}.stl`)));
+  const grp = new THREE.Group(), front = new THREE.Group(), rear = new THREE.Group(), LID = T ? T.d : 0;
+  if (T) {
+    const [f, l] = await Promise.all(['frame', 'lid'].map(p => loader.loadAsync(`files/${T.files}_${p}.stl`)));
     f.rotateY(Math.PI).translate(0, 0, -2); l.translate(0, 0, -2 - LID);
-    const mf = new THREE.Mesh(f, matBlack), ml = new THREE.Mesh(l, matBlack), tag = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 8.4, 96), matTag);
-    tag.rotation.x = Math.PI / 2; tag.position.set(0, -4.3, -6.5); grp.add(mf, tag); rear.add(ml);
+    const mf = new THREE.Mesh(f, matBlack), ml = new THREE.Mesh(l, matBlack), tag = new THREE.Mesh(new THREE.CylinderGeometry(T.r, T.r, T.h, 96), matTag);
+    const tz = -2 - (T.d - 1.6) / 2; tag.scale.z = T.long; tag.rotation.x = Math.PI / 2; tag.position.set(0, -4.3, tz); grp.add(mf, tag); rear.add(ml);
     [mf, ml, tag].forEach(m => { m.castShadow = m.receiveShadow = true; });
-    grp.userData.body = [mf, ml]; grp.userData.apart = [[front, 0, 15], [tag, -6.5, -15], [rear, 0, -30]];
+    grp.userData.body = [mf, ml]; grp.userData.apart = [[front, 0, 15], [tag, tz, -15], [rear, 0, -30]];
   }
   for (const [geo, mat] of [[b, 'base'], [g, 'text']]) {
     geo.translate(0, 0, -2);
@@ -78,7 +82,7 @@ async function load(v, rings, sig) {
     m.receiveShadow = true; m.userData.halo = h; grp.userData.sig[i + 3] = m; rear.add(m, h);
   });
   // split ring, 25 mm outside, through the 5 mm hole
-  const y = DIM[v].h / 2 - 5.5;
+  const y = DIM[key].h / 2 - 5.5;
   for (const dz of [-0.45, 0.45]) {
     const r = new THREE.Mesh(new THREE.TorusGeometry(11.6, 0.8, 16, 96), matRing);
     r.position.set(dz, y + 11.4, 0); r.rotation.y = Math.PI / 2; r.castShadow = true; front.add(r);
@@ -86,16 +90,16 @@ async function load(v, rings, sig) {
   grp.userData.halo = { black: halo(rings.text, 0.46), white: halo(rings.plate, 0) };
   front.add(grp.userData.halo.black, grp.userData.halo.white); grp.add(front, rear);
   grp.children.forEach(c => { c.position.z += LID / 2; }); grp.userData.apart?.forEach(a => { a[1] += LID / 2; });
-  grp.visible = false; scene.add(grp); models[v] = grp;
+  grp.visible = false; scene.add(grp); models[key] = grp;
 }
 
-let current = 'keychain', colour = 'black', back = signPage, count = 3, turn = signPage ? Math.PI : 0, open = 0, openTarget = 0, dark = 0, darkTarget = 0, idle = true, sway = 0, t0 = performance.now();
+let current = trackerPage ? 'itag' : 'keychain', colour = 'black', back = signPage, count = 3, turn = signPage ? Math.PI : 0, open = 0, openTarget = 0, dark = 0, darkTarget = 0, idle = true, sway = 0, t0 = performance.now();
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame() {
   const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
-  const usable = 1 - (small ? 275 : 250) / h, half = Math.tan(THREE.MathUtils.degToRad(14));
+  const usable = 1 - ((small ? 275 : 250) + (trackerPage ? 60 : 0)) / h, half = Math.tan(THREE.MathUtils.degToRad(14));
   const tall = DIM[current].h + 14, d = Math.max(tall / 2 / half / usable, 58 / 2 / half / camera.aspect);
-  camera.setViewOffset(w, h, 0, small ? 22 : 30, w, h);
+  camera.setViewOffset(w, h, 0, (small ? 22 : 30) + (trackerPage ? 30 : 0), w, h);
   camera.updateProjectionMatrix();
   const dir = camera.position.lengthSq() ? camera.position.clone().sub(controls.target).normalize() : (openTarget ? new THREE.Vector3(-1, 0.3, 0.75) : new THREE.Vector3(-0.42, 0.12, 1)).normalize();
   controls.target.set(0, 5, 0); camera.position.copy(dir.multiplyScalar(openTarget ? d * 1.12 : d)).add(controls.target); controls.update();
@@ -151,6 +155,6 @@ function tick(now) {
 try {
   const o = await (await fetch('outline.json')).json();
   const sig = await (await fetch('sig.json')).json();
-  await Promise.all((small ? ['keychain'] : Object.keys(DIM)).map(v => load(v, o[v], sig)));
-  hint.textContent = '用手指拖住轉，兩隻手指縮放'; show('keychain', 'black'); requestAnimationFrame(tick);
+  await Promise.all((trackerPage ? Object.keys(TAG) : signPage ? ['keychain'] : ['keychain', 'keychain_english']).map(v => load(v, o[TAG[v] ? 'keychain' : v], sig)));
+  hint.textContent = '用手指拖住轉，兩隻手指縮放'; show(current, 'black'); requestAnimationFrame(tick);
 } catch (e) { hint.textContent = '模型載入唔到，請重新整理個網頁。'; console.error(e); }

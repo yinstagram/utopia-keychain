@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head><meta charset="utf-8">
+<title>香城映画夜光鎖匙扣：製成品效果圖</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#d3d0c7;--ink:#141412;--soft:#55534b;--line:#a9a69b;--key:#141412;--keyink:#f4f6ea;color-scheme:light}
+:root.off{--bg:#0b0d0c;--ink:#e6efe4;--soft:#9aa89d;--line:#333b36;--key:#c9f2d6;--keyink:#0b0d0c;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang HK","Noto Sans HK","Microsoft JhengHei",system-ui,sans-serif;transition:background .5s,color .5s;overflow-x:clip}
+#stage{position:relative;height:76svh;min-height:440px}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#stage canvas:active{cursor:grabbing}
+h1{position:absolute;left:20px;top:16px;margin:0;font-size:21px;line-height:1.25;font-weight:800;pointer-events:none}
+#light{position:absolute;right:16px;top:12px}
+#hint{max-width:none;position:absolute;left:0;right:0;bottom:126px;margin:0;text-align:center;font-size:14px;color:var(--soft);pointer-events:none;transition:opacity .4s}
+#turn{position:absolute;left:0;right:0;bottom:70px;display:flex;justify-content:center;gap:10px;padding:0 12px}
+#pick{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:10px;padding:0 12px}
+.seg{display:flex;border:2px solid var(--ink);border-radius:26px;overflow:hidden}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+#light{border:2px solid var(--ink);border-radius:26px}
+.seg [aria-pressed=true],#light[aria-pressed=true]{background:var(--key);color:var(--keyink)}
+button:focus-visible,a:focus-visible{outline:3px solid #2f8f5b;outline-offset:3px}
+main{max-width:860px;margin:auto;padding:8px 20px 56px}
+section{border-top:2px solid var(--ink);padding:22px 0 10px}
+h2{margin:0 0 10px;font-size:26px;line-height:1.2;font-weight:800}
+p{margin:0 0 12px;max-width:44em}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 16px}
+.big b{display:block;font-size:clamp(38px,11vw,60px);line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}
+.big span{color:var(--soft);font-size:15px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:7px 4px;text-align:right;border-bottom:1px solid var(--line);font-weight:400}
+th[scope=row],thead th:first-child{text-align:left}thead th{font-size:13px;color:var(--soft)}
+.sum td,.sum th{font-weight:700}.tot td,.tot th{font-weight:800;font-size:17px;border-bottom:0}
+.note{font-size:14px;color:var(--soft)}ul{margin:0 0 12px;padding-left:1.2em}li{margin:3px 0}
+a{color:inherit;font-weight:700;text-underline-offset:3px}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin-bottom:14px}.dl a{padding:9px 0}
+@media(max-width:480px){table{font-size:14px}.tot td,.tot th{font-size:15px}}
+
+header{max-width:1100px;margin:auto;padding:18px 20px 14px}h1{position:static;font-size:28px;margin:0 0 4px}header p{margin:0;color:var(--soft)}
+main{max-width:1100px;padding:0 0 48px}figure{margin:0 0 34px;position:relative}figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 20px 0}figcaption b{font-size:20px;display:block;line-height:1.3}figcaption span{color:var(--soft);font-size:15px}
+.two{position:relative}.two img+img{position:absolute;inset:0;opacity:0;transition:opacity .7s}.off .two img+img{opacity:1}
+#light{position:static;margin:12px 0 0 20px}footer{padding:0 20px}
+</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='8' width='24' height='23' rx='4' fill='%23141412'/><circle cx='16' cy='7' r='5' fill='none' stroke='%23141412' stroke-width='4'/><path d='M9 13h14v13H9zm4 4v5h6v-5z' fill='%23c9f2d6' fill-rule='evenodd'/></svg>">
+</head><body>
+<header><h1>製成品效果圖</h1><p>電腦出圖，未試印。用真模型尺寸整，背面係示範簽名。</p></header>
+<main>
+<figure><div class="two"><img src="img/four-day.jpg" srcset="img/four-day-800.jpg 800w, img/four-day.jpg 1600w" sizes="(max-width:1100px) 100vw, 1100px" width="1600" height="1000" alt="四款鎖匙扣連鎖匙圈，掛喺木條上"><img src="img/four-night.jpg" srcset="img/four-night-800.jpg 800w, img/four-night.jpg 1600w" sizes="(max-width:1100px) 100vw, 1100px" width="1600" height="1000" alt="同一個畫面熄咗燈，白色部分發綠光"></div>
+<button id="light" aria-pressed="false">熄燈睇夜光</button>
+<figcaption><b>四款一齊睇</b><span>黑底同白底，各有冇英文同有英文。實際夜光有幾光，要試印先知。</span></figcaption></figure>
+<figure><img src="img/front-back.jpg" srcset="img/front-back-800.jpg 800w, img/front-back.jpg 1600w" sizes="(max-width:1100px) 100vw, 1100px" width="1600" height="1000" alt="黑底正面同白底背面放喺木枱，旁邊有條鎖匙"><figcaption><b>正面同背面</b><span>左邊黑底正面，右邊白底背面，有 4 個示範簽名。</span></figcaption></figure>
+<figure><img src="img/signatures.jpg" srcset="img/signatures-800.jpg 800w, img/signatures.jpg 1600w" sizes="(max-width:1100px) 100vw, 1100px" width="1600" height="1000" alt="三個背面並排，分別有 3、4、5 個示範簽名" loading="lazy"><figcaption><b>背面 3、4、5 個簽名</b><span><a href="sign.html">揀簽名數量</a></span></figcaption></figure>
+<figure><img src="img/tracker.jpg" srcset="img/tracker-800.jpg 800w, img/tracker.jpg 1600w" sizes="(max-width:1100px) 100vw, 1100px" width="1600" height="1000" alt="日昇華 iTag 版、MicFlip 版同原本薄身版並排" loading="lazy"><figcaption><b>兩款追蹤器版本同原本版本</b><span>左起：日昇華 iTag 版厚 13.5 mm、MicFlip 版厚 14.6 mm、原本厚 4 mm。<a href="tracker.html">比較兩款追蹤器</a></span></figcaption></figure>
+<footer><p><a href="./">拖住轉 3D 模型</a></p></footer>
+</main>
+<script>
+const b=document.getElementById('light');b.addEventListener('click',()=>{const o=document.documentElement.classList.toggle('off');b.setAttribute('aria-pressed',o);b.textContent=o?'開返燈':'熄燈睇夜光';});
+</script>
+</body></html>
