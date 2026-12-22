@@ -3,6 +3,8 @@ import { OrbitControls } from './vendor/OrbitControls.js';
 import { STLLoader } from './vendor/STLLoader.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 
+// data-page="sign" is the page for choosing how many signatures go on the back
+const signPage = document.body.dataset.page === 'sign';
 const stage = document.getElementById('stage'), hint = document.getElementById('hint');
 const DIM = {
   keychain: { w: 45.9, h: 58.6, title: '4.6 × 5 cm', note: '連埋頂部個耳仔高 5.9 cm，厚 4 mm。' },
@@ -36,12 +38,12 @@ const matGlow = new THREE.MeshStandardMaterial({ color: 0xeef0df, roughness: 0.6
 const matRing = new THREE.MeshStandardMaterial({ color: 0xc9ccd0, roughness: 0.22, metalness: 1 });
 
 // blurred copy of the glowing shape: light spilling around it when the room is dark
-function halo(rings, z) {
+function halo(rings, z, soft = 1) {
   const c = document.createElement('canvas'), K = 8, W = 90, H = 110; c.width = W * K; c.height = H * K;
   const g = c.getContext('2d');
   g.shadowColor = '#8fecb2'; g.shadowOffsetX = 5000; g.fillStyle = '#fff';
   for (const [blur, a] of [[12, 0.45], [44, 0.6]]) {
-    g.shadowBlur = blur; g.globalAlpha = a; g.beginPath();
+    g.shadowBlur = blur; g.globalAlpha = a * soft; g.beginPath();
     for (const r of rings) r.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo']((x + W / 2) * K - 5000, (H / 2 - y) * K));
     g.fill('evenodd');
   }
@@ -51,13 +53,19 @@ function halo(rings, z) {
   return m;
 }
 const loader = new STLLoader(), models = {};
-async function load(v, rings) {
-  const [b, g] = await Promise.all(['base', 'text'].map(p => loader.loadAsync(`files/${v}_${p}.stl`)));
+async function load(v, rings, sig) {
+  const [b, g, ...sg] = await Promise.all(['base', 'text', 'sig3', 'sig4', 'sig5'].map(p => loader.loadAsync(`files/${v}_${p}.stl`)));
   const grp = new THREE.Group();
   for (const [geo, mat] of [[b, 'base'], [g, 'text']]) {
     geo.translate(0, 0, -2);
     const m = new THREE.Mesh(geo, matBlack); grp.userData[mat] = m; m.castShadow = m.receiveShadow = true; grp.add(m);
   }
+  // demo signatures: flush with the back in print, lifted a hair here so the two colours don't flicker
+  grp.userData.sig = {};
+  sg.forEach((geo, i) => {
+    geo.translate(0, 0, -2.03); const m = new THREE.Mesh(geo, matGlow), h = halo(sig[`${v}_${i + 3}`], -2.06, 0.6);
+    m.receiveShadow = true; m.userData.halo = h; grp.userData.sig[i + 3] = m; grp.add(m, h);
+  });
   // split ring, 25 mm outside, through the 5 mm hole
   const y = DIM[v].h / 2 - 5.5;
   for (const dz of [-0.45, 0.45]) {
@@ -65,17 +73,17 @@ async function load(v, rings) {
     r.position.set(dz, y + 11.4, 0); r.rotation.y = Math.PI / 2; r.castShadow = true; grp.add(r);
   }
   grp.userData.halo = { black: halo(rings.text, 0.46), white: halo(rings.plate, 0) };
-  grp.add(...Object.values(grp.userData.halo)); grp.visible = false;
+  grp.add(grp.userData.halo.black, grp.userData.halo.white); grp.visible = false;
   scene.add(grp); models[v] = grp;
 }
 
-let current = 'keychain', colour = 'black', dark = 0, darkTarget = 0, idle = true, t0 = performance.now();
+let current = 'keychain', colour = 'black', back = signPage, count = 3, turn = signPage ? Math.PI : 0, dark = 0, darkTarget = 0, idle = true, sway = 0, t0 = performance.now();
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame() {
   const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
-  const usable = 1 - 190 / h, half = Math.tan(THREE.MathUtils.degToRad(14));
+  const usable = 1 - (signPage ? 210 : 250) / h, half = Math.tan(THREE.MathUtils.degToRad(14));
   const tall = DIM[current].h + 14, d = Math.max(tall / 2 / half / usable, 58 / 2 / half / camera.aspect);
-  camera.setViewOffset(w, h, 0, 8, w, h);
+  camera.setViewOffset(w, h, 0, signPage ? 4 : 30, w, h);
   camera.updateProjectionMatrix();
   const dir = camera.position.lengthSq() ? camera.position.clone().sub(controls.target).normalize() : new THREE.Vector3(-0.42, 0.12, 1).normalize();
   controls.target.set(0, 5, 0); camera.position.copy(dir.multiplyScalar(d)).add(controls.target); controls.update();
@@ -86,12 +94,19 @@ function show(v, c) {
     const u = models[k].userData, black = c === 'black'; models[k].visible = k === v;
     u.base.material = black ? matBlack : matGlow; u.text.material = black ? matGlow : matBlack;
     u.halo.black.visible = black; u.halo.white.visible = !black;
+    for (const n in u.sig) { const m = u.sig[n]; m.visible = +n === count; m.material = black ? matGlow : matBlack; m.userData.halo.visible = m.visible && black; }
   }
   document.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c));
   document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
-  document.getElementById('dim').textContent = DIM[v].title; document.getElementById('dimnote').textContent = DIM[v].note;
+  document.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === count));
+  document.querySelectorAll('[data-side]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.side === 'back') === back));
+  if (!signPage) { document.getElementById('dim').textContent = DIM[v].title; document.getElementById('dimnote').textContent = DIM[v].note; }
   frame();
 }
+// turn the piece itself and put the camera back in front, so the chosen side always ends up facing the viewer
+function face(b) { back = b; camera.position.set(0, 0, 0); show(current, colour); }
+document.querySelectorAll('[data-side]').forEach(b => b.addEventListener('click', () => face(b.dataset.side === 'back')));
+document.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => { count = +b.dataset.n; face(true); }));
 document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => show(b.dataset.v, colour)));
 document.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => show(current, b.dataset.c)));
 const light = document.getElementById('light');
@@ -107,11 +122,17 @@ function tick(now) {
   key.intensity = 2.2 * (1 - dark) + 0.05 * dark; scene.environmentIntensity = 0.75 * (1 - dark) + 0.05 * dark;
   matGlow.emissiveIntensity = dark * 1.15;
   const m = models[current];
-  if (m) { m.userData.halo[colour].material.opacity = dark * 0.85; m.rotation.y = idle && !calm ? Math.sin((now - t0) / 1900) * 0.38 : m.rotation.y * 0.94; }
+  turn += ((back ? Math.PI : 0) - turn) * (calm ? 1 : 0.1);
+  sway = idle && !calm ? Math.sin((now - t0) / 1900) * 0.38 : sway * 0.94;
+  if (m) {
+    m.userData.halo[colour].material.opacity = dark * 0.85; m.userData.sig[count].userData.halo.material.opacity = dark * 0.85;
+    m.rotation.y = turn + sway;
+  }
   controls.update(); renderer.render(scene, camera); requestAnimationFrame(tick);
 }
 try {
   const o = await (await fetch('outline.json')).json();
-  await Promise.all(Object.keys(DIM).map(v => load(v, o[v])));
+  const sig = await (await fetch('sig.json')).json();
+  await Promise.all((signPage ? ['keychain'] : Object.keys(DIM)).map(v => load(v, o[v], sig)));
   hint.textContent = '用手指拖住轉，兩隻手指縮放'; show('keychain', 'black'); requestAnimationFrame(tick);
 } catch (e) { hint.textContent = '模型載入唔到，請重新整理個網頁。'; console.error(e); }

@@ -13,7 +13,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang HK",
 #stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#stage canvas:active{cursor:grabbing}
 h1{position:absolute;left:20px;top:16px;margin:0;font-size:21px;line-height:1.25;font-weight:800;pointer-events:none}
 #light{position:absolute;right:16px;top:12px}
-#hint{max-width:none;position:absolute;left:0;right:0;bottom:76px;margin:0;text-align:center;font-size:14px;color:var(--soft);pointer-events:none;transition:opacity .4s}
+#hint{max-width:none;position:absolute;left:0;right:0;bottom:126px;margin:0;text-align:center;font-size:14px;color:var(--soft);pointer-events:none;transition:opacity .4s}
+#turn{position:absolute;left:0;right:0;bottom:70px;display:flex;justify-content:center;gap:10px;padding:0 12px}
 #pick{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:10px;padding:0 12px}
 .seg{display:flex;border:2px solid var(--ink);border-radius:26px;overflow:hidden}
 button{font:inherit;font-weight:700;min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
@@ -43,12 +44,16 @@ a{color:inherit;font-weight:700;text-underline-offset:3px}
 <h1>香城映画<br>夜光鎖匙扣</h1>
 <button id="light" aria-pressed="false">熄燈睇夜光</button>
 <p id="hint">載入緊模型…</p>
+<div id="turn"><div class="seg" role="group" aria-label="睇邊面"><button data-side="front" aria-pressed="true">正面</button><button data-side="back" aria-pressed="false">背面</button></div><div class="seg" role="group" aria-label="背面簽名數量"><button data-n="3" aria-pressed="true">3 個</button><button data-n="4" aria-pressed="false">4 個</button><button data-n="5" aria-pressed="false">5 個</button></div></div>
 <div id="pick"><div class="seg" role="group" aria-label="底色"><button data-c="black" aria-pressed="true">黑底</button><button data-c="white" aria-pressed="false">白底</button></div><div class="seg" role="group" aria-label="英文"><button data-v="keychain" aria-pressed="true">冇英文</button><button data-v="keychain_english" aria-pressed="false">有英文</button></div></div>
 </div>
 <main>
 <section><h2 id="dim">4.6 × 5 cm</h2>
 <p id="dimnote">連埋頂部個耳仔高 5.9 cm，厚 4 mm。</p>
 <p>原 logo 本身係高過闊，所以底板貼住四隻字嘅比例，唔夾硬做正方形。窿 5 mm，開喺凸出嚟嘅耳仔，普通鎖匙圈穿到，四隻字唔使縮細。</p></section>
+<section><h2>背面簽名</h2>
+<p>撳「背面」可以睇 3、4、5 個簽名嘅擺法。上面係示範字，唔係成員真簽名，打印檔亦未加入。</p>
+<p><a href="sign.html">淨係揀簽名數量嘅網頁</a></p></section>
 <section><h2>一隻幾多錢</h2>
 <div class="big"><div><b>$1.02</b><span>淨係印一隻，最貴嗰款 $1.18</span></div><div><b>$0.78</b><span>一版印 15 隻，每隻計<br>最貴嗰款 $0.93</span></div></div>
 <table><thead><tr><th>港幣</th><th>黑底</th><th>黑底<br>英文</th><th>白底</th><th>白底<br>英文</th></tr></thead><tbody><tr><th scope="row">黑色料</th><td>0.47</td><td>0.52</td><td>0.13</td><td>0.14</td></tr><tr><th scope="row">夜光料</th><td>0.16</td><td>0.17</td><td>0.57</td><td>0.64</td></tr><tr><th scope="row">轉色廢料</th><td>0.23</td><td>0.23</td><td>0.23</td><td>0.23</td></tr><tr><th scope="row">電費</th><td>0.17</td><td>0.18</td><td>0.17</td><td>0.18</td></tr><tr class="tot"><th scope="row">印 1 隻</th><td>$1.02</td><td>$1.09</td><td>$1.10</td><td>$1.18</td></tr><tr class="tot"><th scope="row">一版 15 隻，每隻</th><td>$0.78</td><td>$0.85</td><td>$0.85</td><td>$0.93</td></tr></tbody></table>
