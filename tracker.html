@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head><meta charset="utf-8">
+<title>香城映画鎖匙扣：加追蹤器版本</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#d3d0c7;--ink:#141412;--soft:#55534b;--line:#a9a69b;--key:#141412;--keyink:#f4f6ea;color-scheme:light}
+:root.off{--bg:#0b0d0c;--ink:#e6efe4;--soft:#9aa89d;--line:#333b36;--key:#c9f2d6;--keyink:#0b0d0c;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang HK","Noto Sans HK","Microsoft JhengHei",system-ui,sans-serif;transition:background .5s,color .5s;overflow-x:clip}
+#stage{position:relative;height:76svh;min-height:440px}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#stage canvas:active{cursor:grabbing}
+h1{position:absolute;left:20px;top:16px;margin:0;font-size:21px;line-height:1.25;font-weight:800;pointer-events:none}
+#light{position:absolute;right:16px;top:12px}
+#hint{max-width:none;position:absolute;left:0;right:0;bottom:126px;margin:0;text-align:center;font-size:14px;color:var(--soft);pointer-events:none;transition:opacity .4s}
+#turn{position:absolute;left:0;right:0;bottom:70px;display:flex;justify-content:center;gap:10px;padding:0 12px}
+#pick{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:10px;padding:0 12px}
+.seg{display:flex;border:2px solid var(--ink);border-radius:26px;overflow:hidden}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+#light{border:2px solid var(--ink);border-radius:26px}
+.seg [aria-pressed=true],#light[aria-pressed=true]{background:var(--key);color:var(--keyink)}
+button:focus-visible,a:focus-visible{outline:3px solid #2f8f5b;outline-offset:3px}
+main{max-width:860px;margin:auto;padding:8px 20px 56px}
+section{border-top:2px solid var(--ink);padding:22px 0 10px}
+h2{margin:0 0 10px;font-size:26px;line-height:1.2;font-weight:800}
+p{margin:0 0 12px;max-width:44em}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 16px}
+.big b{display:block;font-size:clamp(38px,11vw,60px);line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}
+.big span{color:var(--soft);font-size:15px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:7px 4px;text-align:right;border-bottom:1px solid var(--line);font-weight:400}
+th[scope=row],thead th:first-child{text-align:left}thead th{font-size:13px;color:var(--soft)}
+.sum td,.sum th{font-weight:700}.tot td,.tot th{font-weight:800;font-size:17px;border-bottom:0}
+.note{font-size:14px;color:var(--soft)}ul{margin:0 0 12px;padding-left:1.2em}li{margin:3px 0}
+a{color:inherit;font-weight:700;text-underline-offset:3px}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin-bottom:14px}.dl a{padding:9px 0}
+@media(max-width:480px){table{font-size:14px}.tot td,.tot th{font-size:15px}}
+
+h1{right:20px;top:14px;font-size:24px}h1 small{display:block;font-size:15px;font-weight:400;line-height:1.45;margin-top:4px;color:var(--soft)}
+#stage{height:82svh}#turn{bottom:72px}#pick{bottom:14px}#light,#apart{position:static;border:2px solid var(--ink);border-radius:26px}#apart[aria-pressed=true]{background:var(--key);color:var(--keyink)}#hint{bottom:126px}
+ol{padding-left:1.3em;margin:0 0 12px}ol li{margin:6px 0}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='8' width='24' height='23' rx='4' fill='%23141412'/><circle cx='16' cy='7' r='5' fill='none' stroke='%23141412' stroke-width='4'/><path d='M9 13h14v13H9zm4 4v5h6v-5z' fill='%23c9f2d6' fill-rule='evenodd'/></svg>">
+</head><body data-page="tracker">
+<div id="stage">
+<h1>加追蹤器版本<small>設計圖，未試印。背面係示範字。</small></h1>
+<p id="hint">載入緊模型…</p>
+<div id="turn"><div class="seg" role="group" aria-label="睇邊面"><button data-side="front" aria-pressed="true">正面</button><button data-side="back" aria-pressed="false">背面</button></div><button id="apart" aria-pressed="false">拆開睇</button></div>
+<div id="pick"><div class="seg" role="group" aria-label="底色"><button data-c="black" aria-pressed="true">黑底</button><button data-c="white" aria-pressed="false">白底</button></div><button id="light" aria-pressed="false">熄燈睇夜光</button></div>
+</div>
+<main>
+<section><h2>同原本差幾多</h2>
+<table><thead><tr><th></th><th>原本</th><th>加追蹤器</th></tr></thead><tbody>
+<tr><th scope="row">厚度</th><td>4 mm</td><td>14.6 mm</td></tr>
+<tr><th scope="row">重量</th><td>約 9 g</td><td>約 30 g，連追蹤器</td></tr>
+<tr><th scope="row">印一隻成本</th><td>$1.02</td><td>$2.24，未計追蹤器</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:8px">以黑底、冇英文嗰款計。追蹤器當 7 g，未計鎖匙圈、螺絲同海綿。</p></section>
+<section><h2>點樣裝同換電</h2>
+<ol><li>正面嗰塊同原本一模一樣，黐實喺中間個框。</li><li>追蹤器放入框，後面貼薄海綿，唔會搖。</li><li>背蓋頂部扣住，底邊一粒 M2 × 6 mm 螺絲鎖實。</li><li>換電就扭開嗰粒螺絲，將背蓋推高少少再拎走。</li></ol>
+<p>成塊背蓋都係平嘅，簽名唔使避開螺絲。聲音由左右兩邊嘅坑出。</p></section>
+<section><h2>放到咩追蹤器</h2>
+<p>圓形嘅直徑最多 32 mm、厚 8.8 mm；有突出耳仔嘅最大 36.5 × 31 mm。落單前要對返實物尺寸。</p></section>
+<section><h2>試印檔</h2>
+<p>未印過，建議先試一隻。正面用返原本嘅打印檔。中間個框 15% 填充，背蓋 100%，兩件都唔使支撐。</p>
+<div class="dl"><b>冇英文</b><b>有英文</b><a href="files/keychain_tracker_frame.stl" download>中間個框</a><a href="files/keychain_english_tracker_frame.stl" download>中間個框</a><a href="files/keychain_tracker_lid.stl" download>背蓋，未有簽名</a><a href="files/keychain_english_tracker_lid.stl" download>背蓋，未有簽名</a></div></section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>
