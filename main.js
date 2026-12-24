@@ -80,7 +80,7 @@ async function load(key, rings, sig) {
     const mf = new THREE.Mesh(f, matBlack), ml = new THREE.Mesh(l, matBlack), tag = T.bits ? boardBits(T.bits) : new THREE.Mesh(new THREE.CylinderGeometry(T.r, T.r, T.h, 96), matTag);
     const tz = T.bits ? -2 : -2 - (T.d - 1.6) / 2; if (!T.bits) { tag.scale.z = T.long; tag.rotation.x = Math.PI / 2; tag.position.set(0, -4.3, tz); } grp.add(mf, tag); rear.add(ml);
     [mf, ml, ...(T.bits ? tag.children : [tag])].forEach(m => { m.castShadow = m.receiveShadow = true; });
-    grp.userData.body = [mf, ml]; grp.userData.apart = T.bits ? [[front, 0, 12], [tag, tz, -14], [rear, 0, -52]] : [[front, 0, 15], [tag, tz, -15], [rear, 0, -30]];
+    grp.userData.body = [mf, ml]; grp.userData.apart = T.bits ? [[front, 0, 10], [tag, tz, -13], [rear, 0, -46]] : [[front, 0, 15], [tag, tz, -15], [rear, 0, -30]];
   }
   for (const [geo, mat] of [[b, 'base'], [g, 'text']]) {
     geo.translate(0, 0, -2);
@@ -113,7 +113,7 @@ function frame() {
   camera.setViewOffset(w, h, 0, (small ? 22 : 30) + (trackerPage ? 30 : 0), w, h);
   camera.updateProjectionMatrix();
   const dir = camera.position.lengthSq() ? camera.position.clone().sub(controls.target).normalize() : (openTarget ? (current === 'board' ? new THREE.Vector3(-1, 0.45, 0.62) : new THREE.Vector3(-1, 0.3, 0.75)) : new THREE.Vector3(-0.42, 0.12, 1)).normalize();
-  controls.target.set(0, 5, 0); camera.position.copy(dir.multiplyScalar(openTarget ? d * (current === 'board' ? 1.25 : 1.12) : d)).add(controls.target); controls.update();
+  controls.target.set(0, 5, openTarget && current === 'board' ? 16 : 0); camera.position.copy(dir.multiplyScalar(openTarget ? d * (current === 'board' ? 1.36 : 1.12) : d)).add(controls.target); controls.update();
 }
 function show(v, c) {
   current = v; colour = c;
