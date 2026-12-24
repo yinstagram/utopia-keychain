@@ -80,7 +80,7 @@ async function load(key, rings, sig) {
     const mf = new THREE.Mesh(f, matBlack), ml = new THREE.Mesh(l, matBlack), tag = T.bits ? boardBits(T.bits) : new THREE.Mesh(new THREE.CylinderGeometry(T.r, T.r, T.h, 96), matTag);
     const tz = T.bits ? -2 : -2 - (T.d - 1.6) / 2; if (!T.bits) { tag.scale.z = T.long; tag.rotation.x = Math.PI / 2; tag.position.set(0, -4.3, tz); } grp.add(mf, tag); rear.add(ml);
     [mf, ml, ...(T.bits ? tag.children : [tag])].forEach(m => { m.castShadow = m.receiveShadow = true; });
-    grp.userData.body = [mf, ml]; grp.userData.apart = [[front, 0, 15], [tag, tz, -15], [rear, 0, -30]];
+    grp.userData.body = [mf, ml]; grp.userData.apart = T.bits ? [[front, 0, 12], [tag, tz, -14], [rear, 0, -52]] : [[front, 0, 15], [tag, tz, -15], [rear, 0, -30]];
   }
   for (const [geo, mat] of [[b, 'base'], [g, 'text']]) {
     geo.translate(0, 0, -2);
@@ -112,8 +112,8 @@ function frame() {
   const tall = DIM[current].h + 14, d = Math.max(tall / 2 / half / usable, 58 / 2 / half / camera.aspect);
   camera.setViewOffset(w, h, 0, (small ? 22 : 30) + (trackerPage ? 30 : 0), w, h);
   camera.updateProjectionMatrix();
-  const dir = camera.position.lengthSq() ? camera.position.clone().sub(controls.target).normalize() : (openTarget ? new THREE.Vector3(-1, 0.3, 0.75) : new THREE.Vector3(-0.42, 0.12, 1)).normalize();
-  controls.target.set(0, 5, 0); camera.position.copy(dir.multiplyScalar(openTarget ? d * 1.12 : d)).add(controls.target); controls.update();
+  const dir = camera.position.lengthSq() ? camera.position.clone().sub(controls.target).normalize() : (openTarget ? (current === 'board' ? new THREE.Vector3(-1, 0.45, 0.62) : new THREE.Vector3(-1, 0.3, 0.75)) : new THREE.Vector3(-0.42, 0.12, 1)).normalize();
+  controls.target.set(0, 5, 0); camera.position.copy(dir.multiplyScalar(openTarget ? d * (current === 'board' ? 1.25 : 1.12) : d)).add(controls.target); controls.update();
 }
 function show(v, c) {
   current = v; colour = c;
@@ -122,7 +122,7 @@ function show(v, c) {
     if (u.body) u.body.forEach(m => { m.material = black ? matBlack : matGlow; });
     u.base.material = black ? matBlack : matGlow; u.text.material = black ? matGlow : matBlack;
     u.halo.black.visible = black; u.halo.white.visible = !black;
-    for (const n in u.sig) { const m = u.sig[n]; m.visible = +n === count; m.material = black ? matGlow : matBlack; m.userData.halo.visible = m.visible && black; }
+    for (const n in u.sig) { const m = u.sig[n]; m.visible = +n === count && k !== 'board'; m.material = black ? matGlow : matBlack; m.userData.halo.visible = m.visible && black; }
   }
   document.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c));
   document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
@@ -135,11 +135,11 @@ function show(v, c) {
 function face(b) { back = b; camera.position.set(0, 0, 0); show(current, colour); }
 document.querySelectorAll('[data-side]').forEach(b => b.addEventListener('click', () => face(b.dataset.side === 'back')));
 document.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => { count = +b.dataset.n; face(true); }));
-document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => show(b.dataset.v, colour)));
+document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => { current = b.dataset.v; face(openTarget && current === 'board' ? true : back); }));
 document.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => show(current, b.dataset.c)));
 const apart = document.getElementById('apart');
 apart?.addEventListener('click', () => {
-  openTarget = openTarget ? 0 : 1; apart.setAttribute('aria-pressed', !!openTarget); apart.textContent = openTarget ? '合返埋' : '拆開睇'; face(back);
+  openTarget = openTarget ? 0 : 1; apart.setAttribute('aria-pressed', !!openTarget); apart.textContent = openTarget ? '合返埋' : '拆開睇'; face(openTarget && current === 'board' ? true : back);
 });
 const light = document.getElementById('light');
 light.addEventListener('click', () => {
