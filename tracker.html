@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-HK"><head><meta charset="utf-8">
-<title>香城映画鎖匙扣：兩款追蹤器比較</title>
+<title>香城映画鎖匙扣：追蹤器版本比較</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <style>
@@ -36,6 +36,7 @@ a{color:inherit;font-weight:700;text-underline-offset:3px}
 .dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin-bottom:14px}.dl a{padding:9px 0}
 @media(max-width:480px){table{font-size:14px}.tot td,.tot th{font-size:15px}}
 
+.bars{display:grid;gap:10px;margin:0 0 10px}.bars div{display:grid;grid-template-columns:5.6em 1fr;gap:10px;align-items:center;font-size:16px}.bars i{display:block;height:26px;background:var(--key);border-radius:4px}.bars span{display:flex;align-items:center;gap:8px;white-space:nowrap}h3{margin:18px 0 8px}
 h1{right:20px;top:14px;font-size:24px}h1 small{display:block;font-size:15px;font-weight:400;line-height:1.45;margin-top:4px;color:var(--soft)}
 #stage{height:90svh}#turn{bottom:72px}#pick{bottom:14px}#light,#apart{position:static;border:2px solid var(--ink);border-radius:26px}#apart[aria-pressed=true]{background:var(--key);color:var(--keyink)}#tags{position:absolute;left:0;right:0;bottom:130px;display:flex;justify-content:center}#hint{bottom:186px}
 .phs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 10px}.ph{margin:0}.ph div{border:2px solid var(--ink);border-radius:22px;padding:22px 8px 16px;display:flex;flex-direction:column;align-items:center;gap:10px}.ph b{font-size:24px;line-height:1.2}.ph span{border:1.5px solid currentColor;border-radius:14px;padding:3px 20px;font-size:15px}.ph figcaption{font-size:15px;line-height:1.45;margin-top:8px;color:var(--soft)}
@@ -46,14 +47,25 @@ ol{padding-left:1.3em;margin:0 0 12px}ol li{margin:6px 0}
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='8' width='24' height='23' rx='4' fill='%23141412'/><circle cx='16' cy='7' r='5' fill='none' stroke='%23141412' stroke-width='4'/><path d='M9 13h14v13H9zm4 4v5h6v-5z' fill='%23c9f2d6' fill-rule='evenodd'/></svg>">
 </head><body data-page="tracker">
 <div id="stage">
-<h1>兩款追蹤器比較<small>設計圖，未試印。背面係示範字。</small></h1>
+<h1>追蹤器版本比較<small>設計圖，未試印。背面係示範字。</small></h1>
 <p id="hint">載入緊模型…</p>
-<div id="tags"><div class="seg" role="group" aria-label="追蹤器"><button data-v="itag" aria-pressed="true">日昇華 iTag</button><button data-v="micflip" aria-pressed="false">MicFlip</button></div></div>
+<div id="tags"><div class="seg" role="group" aria-label="追蹤器"><button data-v="itag" aria-pressed="true">日昇華 iTag</button><button data-v="micflip" aria-pressed="false">MicFlip</button><button data-v="board" aria-pressed="false">淨電路板</button></div></div>
 <div id="turn"><div class="seg" role="group" aria-label="睇邊面"><button data-side="front" aria-pressed="true">正面</button><button data-side="back" aria-pressed="false">背面</button></div><button id="apart" aria-pressed="false">拆開睇</button></div>
 <div id="pick"><div class="seg" role="group" aria-label="底色"><button data-c="black" aria-pressed="true">黑底</button><button data-c="white" aria-pressed="false">白底</button></div><button id="light" aria-pressed="false">熄燈睇夜光</button></div>
 </div>
 <main>
-<section><h2>兩款差幾多</h2>
+<section><h2>大量做：直接放電路板</h2>
+<p>想做 500 隻，可以唔放成隻追蹤器，淨係放塊電路板、一粒電池同一粒發聲器入個殼。撳上面「淨電路板」再撳「拆開睇」就見到。</p>
+<table><thead><tr><th></th><th>放 iTag</th><th>淨電路板</th></tr></thead><tbody>
+<tr><th scope="row">總厚度</th><td>13.5 mm</td><td>10.2 mm</td></tr>
+<tr><th scope="row">印一隻</th><td>76 分鐘</td><td>64 分鐘</td></tr>
+<tr><th scope="row">黑色料，500 隻</th><td>9.8 kg</td><td>8.8 kg</td></tr>
+<tr><th scope="row">夜光料，500 隻</th><td>約 1 kg</td><td>約 1 kg</td></tr></tbody></table>
+<h3>一部 X1E，24 小時不停要印幾耐</h3>
+<div class="bars"><div>100 隻 iTag<span><i style="width:12%;flex:none"></i>5 日</span></div><div>100 隻電路板<span><i style="width:10%;flex:none"></i>4 日</span></div><div>500 隻 iTag<span><i style="width:58%;flex:none"></i>26 日</span></div><div>500 隻電路板<span><i style="width:49%;flex:none"></i>22 日</span></div></div>
+<p class="note">每版 15 件，100 隻要清床大約 21 次，500 隻大約 102 次。未計換料、印壞同砌嘅時間。時間係電腦估算，未用 Bambu Studio 對過。</p>
+<p><b>未核實：</b>電路板 21 × 16 mm 係廠方網頁寫嘅。佢幾高、點駁電池同有冇發聲器都冇寫，所以個槽係預位，要攞到實物先改得準。放入自己個殼要唔要再做 Apple 認證，都要問廠。</p></section>
+<section><h2>兩款現成追蹤器差幾多</h2>
 <table><thead><tr><th></th><th>日昇華 iTag</th><th>MicFlip</th></tr></thead><tbody>
 <tr><th scope="row">連追蹤器一隻</th><td>約 $19</td><td>約 $34</td></tr>
 <tr><th scope="row">追蹤器單價</th><td>約 $16</td><td>約 $32</td></tr>
@@ -67,7 +79,7 @@ ol{padding-left:1.3em;margin:0 0 12px}ol li{margin:6px 0}
 </tbody></table>
 <p class="note" style="margin-top:8px">港幣，以黑底、冇英文嗰款計，未計運費、鎖匙圈、螺絲同海綿。原本冇追蹤器嗰款厚 4 mm、重約 9 g、成本 $1.02。</p>
 <p><b>* 未核實</b></p>
-<ul><li>日昇華嘅尺寸同個名嚟自 iTag09 說明書，但約 $16 嗰個係 iTag13 嘅網上標價。一份 iTag13 說明寫 36 × 36 × 7.5 mm，圓形嘅話放得落同一個槽；形狀同個名要問廠先知。</li><li>MicFlip 嘅尺寸嚟自另一間舖嘅商品頁。未搵到呢款嘅連接畫面，同廠其他型號係顯示型號。</li></ul></section>
+<ul><li>日昇華嘅尺寸同個名嚟自 iTag09 說明書，但約 $16 嗰個係 iTag13 嘅網上標價。廠方網頁寫 iTag13 係圓形，36 × 36 × 7.5 mm，照數放得落同一個槽；未連接見到咩名就要問廠。</li><li>MicFlip 嘅尺寸嚟自另一間舖嘅商品頁。未搵到呢款嘅連接畫面，同廠其他型號係顯示型號。</li></ul></section>
 <section><h2>第一次連接見到咩</h2>
 <div class="phs"><figure class="ph"><div><svg viewBox="0 0 60 60" width="64" height="64" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".35"/><circle cx="30" cy="30" r="18" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".6"/><circle cx="30" cy="30" r="7" fill="currentColor"/></svg><b>iTag</b><span>連接</span></div><figcaption>日昇華。iTag09 說明書嘅 iPhone 截圖係咁寫。</figcaption></figure><figure class="ph"><div><svg viewBox="0 0 60 60" width="64" height="64" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".35"/><circle cx="30" cy="30" r="18" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".6"/><circle cx="30" cy="30" r="7" fill="currentColor"/></svg><b>型號</b><span>連接</span></div><figcaption>MicFlip。例如同廠嘅 P07，畫面就寫 P07。</figcaption></figure></div>
 <p class="note">示意圖，自己畫嘅，唔係真截圖。</p>
@@ -87,7 +99,9 @@ ol{padding-left:1.3em;margin:0 0 12px}ol li{margin:6px 0}
 <h3>日昇華 iTag</h3>
 <div class="dl"><b>冇英文</b><b>有英文</b><a href="files/keychain_itag_frame.stl" download>中間個框</a><a href="files/keychain_english_itag_frame.stl" download>中間個框</a><a href="files/keychain_itag_lid.stl" download>背蓋，未有簽名</a><a href="files/keychain_english_itag_lid.stl" download>背蓋，未有簽名</a></div>
 <h3>MicFlip</h3>
-<div class="dl"><b>冇英文</b><b>有英文</b><a href="files/keychain_tracker_frame.stl" download>中間個框</a><a href="files/keychain_english_tracker_frame.stl" download>中間個框</a><a href="files/keychain_tracker_lid.stl" download>背蓋，未有簽名</a><a href="files/keychain_english_tracker_lid.stl" download>背蓋，未有簽名</a></div></section>
+<div class="dl"><b>冇英文</b><b>有英文</b><a href="files/keychain_tracker_frame.stl" download>中間個框</a><a href="files/keychain_english_tracker_frame.stl" download>中間個框</a><a href="files/keychain_tracker_lid.stl" download>背蓋，未有簽名</a><a href="files/keychain_english_tracker_lid.stl" download>背蓋，未有簽名</a></div>
+<h3>淨電路板（概念，等實物先好印）</h3>
+<div class="dl"><a href="files/keychain_board_frame.stl" download>中間個框</a><a href="files/keychain_board_lid.stl" download>背蓋</a></div></section>
 </main>
 <script type="module" src="main.js"></script>
 </body></html>

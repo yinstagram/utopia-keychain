@@ -13,7 +13,9 @@ const DIM = {
   keychain_english: { w: 45.9, h: 64.5, title: '4.6 × 5.6 cm', note: '連埋頂部個耳仔高 6.5 cm，厚 4 mm。英文原本細到印唔到，所以放大咗，字嘅位置照原 logo。' },
 };
 // the two tag versions share the plain keychain's front; r, h: tag size, d: depth of frame + lid behind the plate
-const TAG = { itag: { d: 9.5, r: 19.3, long: 1.036, h: 7.3, files: 'keychain_itag' }, micflip: { d: 10.6, r: 16, long: 1, h: 8.4, files: 'keychain_tracker' } };
+const TAG = { itag: { d: 9.5, r: 19.3, long: 1.036, h: 7.3, files: 'keychain_itag' }, micflip: { d: 10.6, r: 16, long: 1, h: 8.4, files: 'keychain_tracker' },
+  // concept: a bare 21 x 16 mm board, coin cell and buzzer straight in the case. bits: shape, size, x, y, z, colour
+  board: { d: 6.2, files: 'keychain_board', bits: [['cyl', 10, 3.2, -9.4, 1.9, -2.3, 0xb9bec3], ['box', 16, 21, 10.6, 1.9, -3.2, 0x1f6b45], ['cyl', 6, 1.2, 0, -20.3, -3.2, 0xc9a24a]] } };
 for (const k in TAG) DIM[k] = { w: 45.9, h: 58.6 };
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
@@ -58,6 +60,15 @@ function halo(rings, z, soft = 1) {
   m.position.z = z;
   return m;
 }
+function boardBits(bits) {
+  const g = new THREE.Group();
+  const put = (geo, color, x, y, z, metal) => { const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: metal ? 0.3 : 0.6, metalness: metal ? 0.8 : 0 })); m.position.set(x, y, z); g.add(m); return m; };
+  for (const [kind, a, b, x, y, z, c] of bits) {
+    if (kind === 'cyl') put(new THREE.CylinderGeometry(a, a, b, 72), c, x, y, z, true).rotation.x = Math.PI / 2;
+    else { put(new THREE.BoxGeometry(a, b, 0.8), c, x, y, z); put(new THREE.BoxGeometry(5, 5, 0.9), 0x15171a, x - 1, y + 1, z - 0.85); put(new THREE.BoxGeometry(3, 3, 0.8), 0x15171a, x + 3.5, y - 5, z - 0.8); }
+  }
+  return g;
+}
 const loader = new STLLoader(), models = {};
 async function load(key, rings, sig) {
   const T = TAG[key], v = T ? 'keychain' : key;
@@ -66,9 +77,9 @@ async function load(key, rings, sig) {
   if (T) {
     const [f, l] = await Promise.all(['frame', 'lid'].map(p => loader.loadAsync(`files/${T.files}_${p}.stl`)));
     f.rotateY(Math.PI).translate(0, 0, -2); l.translate(0, 0, -2 - LID);
-    const mf = new THREE.Mesh(f, matBlack), ml = new THREE.Mesh(l, matBlack), tag = new THREE.Mesh(new THREE.CylinderGeometry(T.r, T.r, T.h, 96), matTag);
-    const tz = -2 - (T.d - 1.6) / 2; tag.scale.z = T.long; tag.rotation.x = Math.PI / 2; tag.position.set(0, -4.3, tz); grp.add(mf, tag); rear.add(ml);
-    [mf, ml, tag].forEach(m => { m.castShadow = m.receiveShadow = true; });
+    const mf = new THREE.Mesh(f, matBlack), ml = new THREE.Mesh(l, matBlack), tag = T.bits ? boardBits(T.bits) : new THREE.Mesh(new THREE.CylinderGeometry(T.r, T.r, T.h, 96), matTag);
+    const tz = T.bits ? -2 : -2 - (T.d - 1.6) / 2; if (!T.bits) { tag.scale.z = T.long; tag.rotation.x = Math.PI / 2; tag.position.set(0, -4.3, tz); } grp.add(mf, tag); rear.add(ml);
+    [mf, ml, ...(T.bits ? tag.children : [tag])].forEach(m => { m.castShadow = m.receiveShadow = true; });
     grp.userData.body = [mf, ml]; grp.userData.apart = [[front, 0, 15], [tag, tz, -15], [rear, 0, -30]];
   }
   for (const [geo, mat] of [[b, 'base'], [g, 'text']]) {
