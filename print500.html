@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='8' width='24' height='23' rx='4' fill='%23141412'/><circle cx='16' cy='7' r='5' fill='none' stroke='%23141412' stroke-width='4'/><path d='M9 13h14v13H9zm4 4v5h6v-5z' fill='%23baf56b' fill-rule='evenodd'/></svg>">
 <title>香城鎖匙扣｜全盤 3D 圖解、熨平走線同 500 個用料</title>
 <style>
 :root{
@@ -24,7 +25,7 @@
   --warn-bg:#fdf1eb;
   --ok:#166534;
   --ok-bg:#eaf7ee;
-  --radius:18px;
+  --radius:16px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
@@ -33,11 +34,12 @@ body{
   background:var(--bg);
   color:var(--ink);
   overflow-x:clip;
-  font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang HK","SF Pro Text","Helvetica Neue",sans-serif;
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang HK","SF Pro Text","Helvetica Neue",sans-serif;
 }
-main,section,.card,.stage-box,.stage-info,.gcode-stage,.svg-card,.calc-panel,.tbl-wrap,.topbar-inner{min-width:0;max-width:100%}
-.stage-grid>*,.gcode-grid>*,.two-col>*,.cards-3>*,.ams-slots>*,.calc-kpis>*,.plate-list>*,.step-grid>*{min-width:0}
-code{overflow-wrap:anywhere;word-break:break-word;font-size:.9em}
+main,section,.card,.stage-box,.stage-info,.gcode-stage,.svg-card,.calc-panel,.tbl-wrap,.topbar-inner,.vis-card,.airtag-card,.test-card{min-width:0;max-width:100%}
+.stage-grid>*,.gcode-grid>*,.two-col>*,.cards-3>*,.ams-slots>*,.calc-kpis>*,.plate-list>*,.step-grid>*,.airtag-grid>*{min-width:0}
+img,svg,canvas{max-width:100%;display:block}
+code{overflow-wrap:anywhere;word-break:break-word;font-size:.88em}
 a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
 h1,h2,h3,h4,p{margin:0}
 button{
@@ -47,299 +49,324 @@ button{
   background:var(--paper);
   color:var(--ink);
   border-radius:999px;
-  padding:8px 14px;
-  min-height:40px;
+  padding:7px 13px;
+  min-height:38px;
   transition:background .15s,border-color .15s,color .15s;
 }
 button:hover{border-color:var(--teal)}
 button.on{background:var(--teal);border-color:var(--teal);color:#fff}
 
-/* Sticky nav */
+/* Sticky compact nav */
 .topbar{
   position:sticky;top:0;z-index:40;
-  background:rgba(245,242,234,.92);
+  background:rgba(245,242,234,.94);
   backdrop-filter:blur(12px);
   -webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
 }
 .topbar-inner{
-  max-width:1200px;margin:auto;padding:10px 18px;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  max-width:1200px;margin:auto;padding:8px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
   overflow:hidden;
 }
-.brand-mini{font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--teal);white-space:nowrap;flex-shrink:0}
-.jumpnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0;flex:1;justify-content:flex-end}
+.brand-mini{font-size:14px;font-weight:800;letter-spacing:.05em;color:var(--teal);white-space:nowrap;flex-shrink:0}
+.jumpnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0;flex:1;justify-content:flex-end}
 .jumpnav::-webkit-scrollbar{display:none}
 .jumpnav a{
-  white-space:nowrap;text-decoration:none;font-size:14px;font-weight:500;
-  padding:6px 12px;border-radius:999px;color:var(--muted);border:1px solid transparent;
+  white-space:nowrap;text-decoration:none;font-size:13px;font-weight:600;
+  padding:5px 10px;border-radius:999px;color:var(--muted);border:1px solid transparent;
 }
 .jumpnav a:hover{background:var(--paper);border-color:var(--line);color:var(--ink)}
 
-/* Main container */
-main{max-width:1200px;margin:auto;padding:24px 18px 64px}
-.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
-.hero{padding:8px 0 22px;border-bottom:1px solid var(--line)}
-.hero-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
-.hero h1{font-size:clamp(26px,4vw,38px);line-height:1.2;letter-spacing:.02em;margin-top:4px}
-.hero-sub{color:var(--muted);font-size:16px;margin-top:8px;max-width:760px}
-.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+main{max-width:1200px;margin:auto;padding:14px 16px 56px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--teal);text-transform:uppercase}
+
+/* Compact visual-first hero bar */
+.hero-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;
+  margin-bottom:12px;
+}
+.hero-bar h1{font-size:clamp(21px,3.2vw,30px);line-height:1.2;font-weight:800}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px}
 .pill{
-  font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;
+  font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;
   background:var(--paper);border:1px solid var(--line);color:var(--muted);
 }
 .pill.warn{background:var(--warn-bg);border-color:#ebb8a3;color:var(--warn)}
 .pill.ok{background:var(--ok-bg);border-color:#b2dfc0;color:var(--ok)}
 
-/* Summary KPI cards */
-.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
-.card{
-  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
-  padding:18px;display:flex;flex-direction:column;gap:8px;
-}
-.card.featured{border-color:var(--teal);box-shadow:0 2px 14px rgba(20,82,73,.07)}
-.card-tag{font-size:13px;font-weight:700;color:var(--teal)}
-.card-big{font-size:clamp(22px,2.4vw,28px);font-weight:800;line-height:1.2;letter-spacing:-.01em}
-.card-meta{font-size:14px;color:var(--muted)}
-.card-foot{font-size:14px;padding-top:8px;border-top:1px dashed var(--line);color:var(--ink)}
+/* Interactive 3D Stage — FIRST ABOVE THE FOLD */
+section.blk{margin-top:30px;scroll-margin-top:68px}
+section.blk.first{margin-top:0}
+.sec-head{margin-bottom:12px}
+.sec-head h2{font-size:clamp(20px,2.5vw,26px);line-height:1.25;margin-top:2px;font-weight:800}
+.sec-head p{color:var(--muted);font-size:14px;margin-top:3px;max-width:760px}
 
-/* Section headers */
-section.blk{margin-top:34px;scroll-margin-top:68px}
-.sec-head{margin-bottom:14px}
-.sec-head h2{font-size:clamp(22px,2.8vw,28px);line-height:1.3;margin-top:2px}
-.sec-head p{color:var(--muted);font-size:15px;margin-top:4px;max-width:820px}
-
-/* Interactive 3D Stage */
-.mode-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
-.mode-tabs button{font-size:14px;padding:8px 14px}
-.stage-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start}
+.mode-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.mode-tabs button{font-size:13px;font-weight:600;padding:6px 12px;min-height:36px}
+.stage-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;align-items:start}
 .stage-box{
   background:radial-gradient(ellipse at 45% 38%,#2b3d4a,#16222a 70%,#0f181e);
   border-radius:var(--radius);overflow:hidden;border:1px solid #2a3c47;
-  box-shadow:0 12px 32px rgba(15,24,30,.14);
+  box-shadow:0 10px 28px rgba(15,24,30,.14);
 }
 .canvas-wrap{position:relative}
 #cv3d{
-  display:block;width:100%;height:clamp(360px,42vw,500px);
+  display:block;width:100%;height:clamp(330px,42vw,470px);
   touch-action:none;cursor:grab;
 }
 #cv3d:active{cursor:grabbing}
 .hud-tl{
-  position:absolute;top:12px;left:14px;pointer-events:none;
-  color:#eef4f1;font-size:13px;background:rgba(15,24,30,.62);
-  padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);
+  position:absolute;top:10px;left:12px;pointer-events:none;
+  color:#eef4f1;font-size:12px;background:rgba(15,24,30,.68);
+  padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.14);
 }
 .hud-tr{
-  position:absolute;top:12px;right:14px;pointer-events:none;
-  color:var(--glow);font:600 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
-  background:rgba(15,24,30,.72);padding:5px 10px;border-radius:10px;
-  border:1px solid rgba(186,245,107,.25);text-align:right;
+  position:absolute;top:10px;right:12px;pointer-events:none;
+  color:var(--glow);font:600 12px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;
+  background:rgba(15,24,30,.76);padding:5px 9px;border-radius:10px;
+  border:1px solid rgba(186,245,107,.28);text-align:right;
 }
 .stage-ctrl{
-  background:var(--stage-panel);color:#e6efec;padding:13px 16px;
+  background:var(--stage-panel);color:#e6efec;padding:11px 14px;
   border-top:1px solid rgba(255,255,255,.08);
-  display:flex;flex-direction:column;gap:10px;
+  display:flex;flex-direction:column;gap:8px;
 }
-.ctrl-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.ctrl-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .stage-ctrl button{
   background:#273843;border-color:#3f5563;color:#eef4f1;
-  font-size:13px;padding:6px 11px;min-height:36px;
+  font-size:12.5px;padding:5px 10px;min-height:33px;
 }
 .stage-ctrl button:hover{border-color:var(--glow)}
 .stage-ctrl button.on{background:#1d6b5e;border-color:var(--glow);color:#fff}
-.slider-row{display:flex;align-items:center;gap:10px;font-size:14px}
+.slider-row{display:flex;align-items:center;gap:8px;font-size:13px}
 .slider-row input[type=range]{flex:1;accent-color:var(--glow);height:6px;cursor:pointer}
-.step-badge{margin-left:auto;color:var(--glow);font-size:13px;font-weight:600}
+.step-badge{margin-left:auto;color:var(--glow);font-size:12.5px;font-weight:700}
 
 .stage-info{
   background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
-  padding:20px;display:flex;flex-direction:column;gap:12px;
+  padding:15px;display:flex;flex-direction:column;gap:9px;
 }
-.stage-info h3{font-size:22px;line-height:1.35}
-.fact-line{font-size:18px;font-weight:700;color:var(--teal)}
-.desc-txt{font-size:15px;color:var(--ink)}
+.stage-info h3{font-size:17px;line-height:1.3}
+.fact-line{
+  font-size:13.5px;font-weight:700;color:var(--teal);
+  background:var(--teal-soft);padding:7px 10px;border-radius:10px;
+}
+.desc-txt{font-size:13.5px;color:var(--ink);line-height:1.55}
 .risk-box{
-  font-size:14px;background:var(--warn-bg);color:var(--warn);
-  border-left:4px solid #d67a52;padding:10px 12px;border-radius:0 10px 10px 0;
+  font-size:13px;background:var(--warn-bg);border:1px solid #ecc0ac;
+  color:#7c2d12;padding:9px 11px;border-radius:10px;line-height:1.5;
 }
-.legend-list{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
-.swatch{display:inline-flex;align-items:center;gap:6px;background:#f4f2eb;padding:4px 9px;border-radius:999px}
-.dot{width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.2)}
+.legend-list{display:flex;flex-wrap:wrap;gap:5px;padding-top:4px}
+.swatch{
+  display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);
+  background:var(--bg);padding:3px 8px;border-radius:999px;border:1px solid var(--line);
+}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0}
 
-/* G-code Microscope */
-.gcode-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}
-.gcode-stage{
-  background:#111a20;border-radius:var(--radius);padding:16px;
-  border:1px solid #283842;color:#e6efec;
+/* Visual Cards Grid (Image on top, concise specs below) */
+.cards-3,.airtag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.vis-card,.airtag-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 3px 14px rgba(20,30,35,.05);
 }
-#cvGcode{display:block;width:100%;height:380px;background:#0d1419;border-radius:12px}
-.layer-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.layer-pills button{
-  background:#22313b;border-color:#3a4f5c;color:#dce7e4;font-size:13px;padding:6px 10px;min-height:34px;
+.vis-card.featured,.airtag-card.featured{border-color:var(--teal);box-shadow:0 4px 18px rgba(20,82,73,.10)}
+.vis-media{
+  position:relative;background:#142028;aspect-ratio:16/10;overflow:hidden;
+  border-bottom:1px solid var(--line);
 }
-.layer-pills button.on{background:#1b6659;border-color:var(--iron);color:#fff}
+.vis-media img{width:100%;height:100%;object-fit:cover}
+.vis-media.contain img{object-fit:contain;background:#f4efe5;padding:4px}
+.vis-badge{
+  position:absolute;left:10px;top:10px;
+  background:rgba(15,24,30,.84);color:var(--glow);
+  font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;
+  border:1px solid rgba(186,245,107,.35);
+}
+.vis-body{padding:13px 14px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.vis-title{font-size:17px;font-weight:800;line-height:1.25}
+.vis-num{font-size:13.5px;font-weight:700;color:var(--teal)}
+.spec-pills{display:flex;flex-wrap:wrap;gap:5px}
+.sp{
+  font-size:12px;font-weight:600;padding:3px 8px;border-radius:8px;
+  background:var(--bg);color:var(--ink);border:1px solid var(--line);
+}
+.sp.ok{background:var(--ok-bg);color:var(--ok);border-color:#b2dfc0}
+.sp.warn{background:var(--warn-bg);color:var(--warn);border-color:#ebb8a3}
+.vis-foot{font-size:13px;color:var(--muted);line-height:1.45}
+.vis-btn{
+  margin-top:auto;align-self:flex-start;
+  font-size:12.5px;font-weight:700;padding:6px 12px;min-height:34px;
+  background:var(--teal-soft);border-color:#a7d3c9;color:var(--teal);
+}
+.vis-btn:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
 
-/* Architectural Cross-Section & Ironing Comparison */
-.two-col{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:stretch}
+/* Two-col diagrams */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .svg-card{
   background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
-  padding:18px;display:flex;flex-direction:column;gap:10px;
+  padding:14px;display:flex;flex-direction:column;gap:10px;
 }
-.svg-card svg{width:100%;height:auto;display:block}
-.iron-list{display:flex;flex-direction:column;gap:12px;margin-top:6px}
-.iron-item{
-  border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fcfbf7;
-}
-.iron-item.trap{border-color:#e2a287;background:var(--warn-bg)}
-.iron-item.best{border-color:var(--teal);background:var(--teal-soft)}
-.iron-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700}
-.bar-bg{height:10px;background:#e5e2d8;border-radius:999px;overflow:hidden;margin:7px 0;display:flex}
-.bar-print{background:#5c6c75;height:100%}
+.svg-card img.cutaway-img{border-radius:12px;border:1px solid #2a3c47;width:100%;aspect-ratio:16/10;object-fit:cover}
+.svg-card svg{width:100%;height:auto;border-radius:12px}
+
+/* Ironing bars */
+.iron-list{display:flex;flex-direction:column;gap:9px}
+.iron-item{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.iron-item.best{background:var(--teal-soft);border-color:#93c5ba}
+.iron-item.trap{background:var(--warn-bg);border-color:#ebb8a3}
+.iron-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700;font-size:14px}
+.bar-bg{height:10px;background:#e4e1d6;border-radius:999px;overflow:hidden;margin:6px 0;display:flex}
+.bar-print{background:#475569;height:100%}
 .bar-iron{background:var(--iron);height:100%}
-.iron-sub{font-size:14px;color:var(--muted)}
+.iron-sub{font-size:12.5px;color:var(--muted)}
 
-/* AMS 4-slot Diagram */
-.ams-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.ams-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+/* G-code Microscope */
+.gcode-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}
+.gcode-stage{
+  background:#111920;border-radius:var(--radius);padding:12px;border:1px solid #2a3c47;
+  color:#e6efec;
+}
+#cvGcode{display:block;width:100%;height:clamp(290px,36vw,410px);border-radius:10px;background:#0b1116}
+.layer-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.layer-pills button{
+  background:#1f2f39;border-color:#354a57;color:#dce7e4;
+  font-size:12px;padding:5px 9px;min-height:32px;
+}
+.layer-pills button.on{background:#0ea5e9;border-color:#7dd3fc;color:#082032;font-weight:700}
+
+/* AMS visual diagram + slots */
+.ams-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ams-tabs button{font-size:13px;font-weight:600}
+.ams-svg-box{margin-bottom:10px}
+.ams-svg-box svg{width:100%;max-width:680px;height:auto;border-radius:14px;box-shadow:0 8px 24px rgba(15,24,30,.10)}
+.ams-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .slot-card{
-  background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;
-  display:flex;flex-direction:column;gap:6px;
+  background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;
+  display:flex;flex-direction:column;gap:5px;
 }
-.slot-card.over{border-color:#d9534f;background:#fff4f4}
-.slot-head{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted)}
-.spool-vis{height:12px;background:#e6e3da;border-radius:999px;overflow:hidden;margin:4px 0}
+.slot-card.over{border-color:#dc2626;background:#fef2f2}
+.slot-head{display:flex;justify-content:space-between;gap:6px;font-size:12px;font-weight:700;color:var(--muted)}
+.spool-vis{height:10px;border-radius:999px;background:#e5e2d8;overflow:hidden}
 .spool-fill{height:100%;border-radius:999px}
-.slot-name{font-size:15px;font-weight:700}
-.slot-grams{font-size:14px}
+.slot-grams{font-size:12px;color:var(--muted)}
 
-/* Production Calculator */
-.calc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+/* 500-piece Calculator */
+.calc-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.calc-tabs button{font-size:13px;font-weight:600}
 .calc-panel{
-  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:15px;
 }
-.calc-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
-.kpi{background:var(--bg);border-radius:12px;padding:12px 14px}
-.kpi-l{font-size:13px;color:var(--muted)}
-.kpi-v{font-size:21px;font-weight:800;color:var(--ink);margin-top:2px}
-.kpi-s{font-size:13px;color:var(--teal);margin-top:2px}
-.plate-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+.calc-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 12px}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi-l{font-size:12px;color:var(--muted)}
+.kpi-v{font-size:19px;font-weight:800;margin-top:2px;line-height:1.2}
+.kpi-s{font-size:12px;color:var(--teal);margin-top:3px}
+.plate-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:8px}
 .plate-card{
-  border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fcfbf7;font-size:14px;
+  background:#faf8f2;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;
 }
-.plate-card strong{display:block;font-size:15px;margin-bottom:4px}
-
-/* Tables */
-.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
-table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
-th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:#efece2;font-weight:700;color:var(--ink);white-space:nowrap}
-tr:last-child td{border-bottom:0}
-.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-
-/* Steps & Details */
-.step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
-.step-card{
-  background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;
+.plate-vis-row{display:flex;gap:10px;align-items:stretch}
+.plate-mini{
+  width:42px;flex-shrink:0;background:#141e25;border-radius:8px;padding:4px;
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;min-height:66px;
 }
+.plate-stack{width:100%;border-radius:4px;min-height:8px}
+.plate-z{font-size:9.5px;color:#cbd5e1;font-family:ui-monospace,monospace}
+.plate-body{display:flex;flex-direction:column;gap:3px;min-width:0}
+.plate-body strong{font-size:13.5px;line-height:1.3}
+.plate-meta{font-size:12.5px;color:var(--muted)}
+.plate-sub{font-size:12.5px;font-weight:700;color:var(--teal)}
+
+/* Test Print Visual Bed Cards */
+.step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.test-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.bed-wrap{background:#141e25;padding:10px;border-bottom:1px solid var(--line)}
+.bed-wrap svg{width:100%;max-width:260px;margin:auto;height:auto}
+.test-body{padding:13px 14px;display:flex;flex-direction:column;gap:7px}
 .step-num{
-  display:inline-block;background:var(--teal);color:#fff;font-size:13px;font-weight:700;
-  padding:2px 10px;border-radius:999px;margin-bottom:6px;
+  display:inline-block;font-size:11.5px;font-weight:800;color:var(--teal);
+  background:var(--teal-soft);padding:2px 9px;border-radius:999px;align-self:flex-start;
 }
-.step-card h3{font-size:17px;margin-bottom:6px}
-.step-card p{font-size:14px;color:var(--muted)}
+.test-body h3{font-size:16px;line-height:1.3}
+.chk-list{margin:0;padding-left:18px;font-size:13px;color:var(--ink);display:flex;flex-direction:column;gap:4px}
+.scale-banner{
+  margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:13.5px;
+}
+
+/* Tables & details */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:var(--paper);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid #ebe8de;vertical-align:top}
+th{background:#f0ede4;font-weight:700;font-size:12.5px;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
 details{
-  margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+  margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;
 }
-summary{cursor:pointer;font-weight:700;font-size:16px;color:var(--teal)}
-.tag-f{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--ok-bg);color:var(--ok);margin-right:4px}
-.tag-i{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;background:#eef2ff;color:#3730a3;margin-right:4px}
-.tag-u{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--warn-bg);color:var(--warn);margin-right:4px}
+summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--teal)}
+.tag-f{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--ok-bg);color:var(--ok);margin-right:4px}
+.tag-i{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 6px;border-radius:6px;background:#eef2ff;color:#3730a3;margin-right:4px}
+.tag-u{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--warn-bg);color:var(--warn);margin-right:4px}
+
 footer{
-  margin-top:36px;padding-top:18px;border-top:1px solid var(--line);
-  font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:8px;
+  margin-top:30px;padding-top:16px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:8px;
 }
-.ref-list{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px}
+.ref-list{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px}
 
 /* Mobile Responsive */
-@media(max-width:880px){
-  .cards-3,.stage-grid,.gcode-grid,.two-col{grid-template-columns:1fr}
+@media(max-width:900px){
+  .cards-3,.stage-grid,.gcode-grid,.two-col,.airtag-grid,.step-grid{grid-template-columns:1fr}
   .ams-slots{grid-template-columns:repeat(2,1fr)}
   .calc-kpis{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:520px){
-  main{padding:14px 12px 48px}
-  .topbar-inner{padding:8px 12px;flex-direction:column;align-items:flex-start;gap:6px}
+  main{padding:10px 12px 44px}
+  .topbar-inner{padding:7px 12px;flex-direction:column;align-items:flex-start;gap:4px}
   .jumpnav{width:100%;justify-content:flex-start}
-  section.blk{scroll-margin-top:96px}
-  .hud-tl{font-size:11px;padding:3px 8px;top:9px;left:9px}
-  .hud-tr{font-size:11px;padding:4px 8px;top:9px;right:9px}
-  #cv3d{height:min(88vw,390px)}
-  #cvGcode{height:min(82vw,340px)}
+  section.blk{scroll-margin-top:92px}
+  .hud-tl{font-size:11px;padding:3px 8px;top:8px;left:8px}
+  .hud-tr{font-size:11px;padding:4px 8px;top:8px;right:8px}
+  #cv3d{height:min(84vw,360px)}
+  #cvGcode{height:min(78vw,320px)}
   .ams-slots{grid-template-columns:1fr}
-  .card,.stage-info,.calc-panel{padding:14px}
-  .mode-tabs button{padding:7px 11px;font-size:13px}
-  .card-big{font-size:21px}
+  .stage-info,.calc-panel,.svg-card{padding:12px}
+  .mode-tabs button{padding:5px 10px;font-size:12.5px}
 }
 </style>
 </head>
 <body>
 <div class="topbar">
   <div class="topbar-inner">
-    <div class="brand-mini">香城映画 · 全盤 3D 圖解</div>
+    <div class="brand-mini">香城映画 · 500 件全盤 3D 圖解</div>
     <nav class="jumpnav" aria-label="章節導覽">
-      <a href="#sec-3d">3D 結構同全盤</a>
-      <a href="#sec-gcode">真走線顯微鏡</a>
+      <a href="#sec-3d">互動 3D</a>
+      <a href="#sec-overview">三盤總覽</a>
       <a href="#sec-iron">四柱同熨平</a>
-      <a href="#sec-ams">4 槽 AMS 同 500 個用料</a>
-      <a href="#sec-airtag">AirTag 三方案</a>
-      <a href="#sec-test">試印步驟</a>
+      <a href="#sec-gcode">真走線</a>
+      <a href="#sec-ams">4 槽 AMS</a>
+      <a href="#sec-airtag">AirTag 三款</a>
+      <a href="#sec-test">小試盤</a>
     </nav>
   </div>
 </div>
 
 <main>
-<header class="hero">
-  <div class="kicker">香城映画夜光鎖匙扣 · Bambu Lab X1E 離線全盤實切</div>
-  <div class="hero-head">
-    <h1>四柱疊印、全部頂面熨平，同一體化 AirTag 殼全盤圖解</h1>
-  </div>
-  <p class="hero-sub">
-    一次睇清點解一盤可以疊到 216 件（甚至加印 18 個 AirTag 殼共 234 件）、四條 PLA 柱＋PETG 夾心點防止掃跌、全部頂面熨平實際熨咗邊度，同埋 500 個要幾多盤、幾耐、買幾多卷料。
-  </p>
-  <div class="pill-row">
-    <span class="pill ok">FACT：Bambu Studio 2.9.2.65 實切 28 組數據</span>
-    <span class="pill">0.4 mm 咀 · 0.2 mm 層高 · 0 次暫停</span>
-    <span class="pill warn">全部方案未試印 · 屬離線估算與幾何模擬</span>
-  </div>
-
-  <div class="cards-3">
-    <div class="card featured">
-      <div class="card-tag">① 普通版兩色同盤疊印（18% 輕量全頂面熨平）</div>
-      <div class="card-big">一盤 216 件 · 5 日 14 時 20 分</div>
-      <div class="card-meta">108 黑底夜光字 ＋ 108 夜光底黑字 · 18 位 × 12 層（高 61.2 mm）</div>
-      <div class="card-foot"><strong>4 槽 AMS 一次裝齊：</strong>黑 1,127 g（2 卷續料）＋ 夜光 764 g（1 卷夠！）＋ PETG 477 g（1 卷夠兩盤）。500 件只印 <strong>3 盤（換板 2 次）</strong>。</div>
+<!-- COMPACT HEADER + INTERACTIVE 3D IMMEDIATELY ABOVE THE FOLD -->
+<section id="sec-3d" class="blk first">
+  <div class="hero-bar">
+    <h1>四柱疊印 216/234 件 ＋ 一體 AirTag 殼圖解</h1>
+    <div class="pill-row">
+      <span class="pill ok">X1E 實切 28 組</span>
+      <span class="pill">0.4mm 咀 · 0 暫停</span>
+      <span class="pill warn">未試印</span>
     </div>
-    <div class="card featured">
-      <div class="card-tag">② 一體化 AirTag 殼（方案 A：單件六爪背面撳入）</div>
-      <div class="card-big">平印 18 件 · 或放 216 盤頂變 234 件</div>
-      <div class="card-meta">單件免螺絲免滑蓋 · 正面反轉貼床印 0.6 mm 雙色字 · 背面 6 隻黑 PLA 卡耳</div>
-      <div class="card-foot"><strong>單層整盤：</strong>18 件 7 小時 36 分（0 支撐）。<strong>大滿貫一盤：</strong>216 普通版最頂加 18 AirTag 殼＝<strong>234 件 / 6 日 2 時 52 分</strong>，照舊 4 槽免暫停。</div>
-    </div>
-    <div class="card">
-      <div class="card-tag">③ 對照：同盤燕尾滑蓋 AirTag 殼（方案 B）</div>
-      <div class="card-big">一盤 9 套同時印 · 8 小時 54 分</div>
-      <div class="card-meta">9 背托 ＋ 9 雙色凸字面板同盤 · 0 支撐 · 穿鎖匙圈即鎖死防抽出</div>
-      <div class="card-foot"><strong>最大好處：</strong>完全唔靠 PLA 彎曲卡爪（唔怕拗斷），保留正面原裝凸字。代價係唔能疊印，500 套要 56 盤（494 小時 47 分）。</div>
-    </div>
-  </div>
-</header>
-
-<!-- SECTION 1: 3D VIEWER -->
-<section id="sec-3d" class="blk">
-  <div class="sec-head">
-    <div class="kicker">互動 3D 結構檢視</div>
-    <h2>先睇成盤點排，再放大拆開一格睇四柱、熨面同 AirTag 裝法</h2>
-    <p>單指拖動旋轉、雙按鈕縮放，拉下面支桿可以逐層堆高、垂直拆開夾心，或者睇 AirTag 撳入同滑蓋鎖死嘅動作。所有單件模型全部係真 CAD 網格。</p>
   </div>
 
   <div class="mode-tabs" id="modeTabs" role="tablist"></div>
@@ -348,7 +375,7 @@ footer{
     <div class="stage-box">
       <div class="canvas-wrap">
         <canvas id="cv3d" aria-label="可拖動旋轉嘅 3D 結構與全盤模型"></canvas>
-        <div class="hud-tl" id="hudHint">拖動旋轉 · 拉桿睇變化</div>
+        <div class="hud-tl" id="hudHint">單指轉動 · 拉桿拆層</div>
         <div class="hud-tr" id="hudStat"></div>
       </div>
       <div class="stage-ctrl">
@@ -363,10 +390,10 @@ footer{
           <button type="button" id="btnZoomOut" aria-label="縮小">－</button>
         </div>
         <div class="ctrl-row" id="ironSubRow" style="display:none">
-          <span style="font-size:13px;color:#a9bcc6">熨面模式對比：</span>
-          <button type="button" data-im="top" class="on">全頂面（推薦）</button>
-          <button type="button" data-im="letters">只熨凸字</button>
-          <button type="button" data-im="high">只熨最頂（伏）</button>
+          <span style="font-size:12px;color:#a9bcc6">熨面比較：</span>
+          <button type="button" data-im="top" class="on">全頂面</button>
+          <button type="button" data-im="letters">只熨字</button>
+          <button type="button" data-im="high">只熨最頂(伏)</button>
           <button type="button" data-im="none">唔熨</button>
         </div>
         <div class="slider-row">
@@ -389,65 +416,94 @@ footer{
   </div>
 </section>
 
-<!-- SECTION 2: REAL G-CODE MICROSCOPE -->
-<section id="sec-gcode" class="blk">
+<!-- VISUAL 3-CARD OVERVIEW (REAL CAD RENDERS ON EVERY CARD) -->
+<section id="sec-overview" class="blk">
   <div class="sec-head">
-    <div class="kicker">Bambu Studio 真實 G-code 走線實證</div>
-    <h2>顯微鏡直睇第 12 至 26 層：噴咀點樣熨平底板、鋪 PETG、再熨平凸字</h2>
-    <p>下面唔係示意畫，而係直接由實切檔 <code>w_pin_18_12_B_topmixblklight/out/plate_1.gcode</code> 抽返第 18 柱嘅真實擠出走線座標（總共 15,385 條真線段）。逐層拉動就睇到每 0.2 mm 發生緊乜事。</p>
+    <div class="kicker">三種整盤排法一圖睇清</div>
+    <h2>點解一盤印到 216–234 件？一次睇晒三種全盤效果</h2>
   </div>
 
-  <div class="gcode-grid">
-    <div class="gcode-stage">
-      <canvas id="cvGcode" aria-label="Bambu Studio 單件真實切片走線圖"></canvas>
-      <div class="slider-row" style="margin-top:12px">
-        <span>L12 (2.4mm)</span>
-        <input id="slLayer" type="range" min="12" max="26" step="1" value="12" aria-label="G-code 層數">
-        <span>L26 (5.2mm)</span>
+  <div class="cards-3">
+    <article class="vis-card featured">
+      <div class="vis-media">
+        <img src="img/print500/plate-216.webp" alt="216件普通版兩色同盤疊印 3D 全盤" loading="eager">
+        <span class="vis-badge">216 件 · 5 日 14 時 20 分</span>
       </div>
-      <div class="layer-pills" id="layerPills">
-        <button type="button" data-l="12" class="on">L12 · 牌底熨平 (2.4mm)</button>
-        <button type="button" data-l="13">L13 · 下層 PETG 接觸面</button>
-        <button type="button" data-l="17">L17 · PLA 支撐芯</button>
-        <button type="button" data-l="20">L20 · 凸字頂熨平 (4.0mm)</button>
-        <button type="button" data-l="21">L21 · 字頂 PETG 接觸面</button>
-        <button type="button" data-l="26">L26 · 上件底 PETG (5.2mm)</button>
+      <div class="vis-body">
+        <div class="kicker">① 普通版兩色同盤疊印</div>
+        <h3 class="vis-title">18 位 × 12 層（108 黑底 ＋ 108 夜光底）</h3>
+        <div class="spec-pills">
+          <span class="sp ok">4 槽 AMS 免暫停</span>
+          <span class="sp">500 件只印 3 盤</span>
+          <span class="sp">18% 填充＋全頂面熨</span>
+        </div>
+        <p class="vis-foot">黑 1,127 g（2 卷續料）＋ 夜光 764 g（1 卷夠！）＋ PETG 477 g（1 卷夠兩盤）。</p>
+        <button type="button" class="vis-btn" onclick="jump3d(0)">喺上面 3D 轉動睇 216 盤 ↑</button>
       </div>
-    </div>
+    </article>
 
-    <div class="stage-info">
-      <div class="kicker">真實 G-code 層級解讀</div>
-      <h3 id="gcTitle">第 12 層 · Z = 2.4 mm</h3>
-      <div class="fact-line" id="gcStat"></div>
-      <p class="desc-txt" id="gcDesc"></p>
-      <div class="legend-list">
-        <span class="swatch"><i class="dot" style="background:#38bdf8"></i>Ironing 熨平走線</span>
-        <span class="swatch"><i class="dot" style="background:#f59e0b"></i>PETG Support interface 接觸面</span>
-        <span class="swatch"><i class="dot" style="background:#94a3b8"></i>PLA Support transition 過渡層</span>
-        <span class="swatch"><i class="dot" style="background:#475569"></i>PLA Support 支撐芯</span>
-        <span class="swatch"><i class="dot" style="background:#baf56b"></i>四條防跣直柱位置 (PLA)</span>
+    <article class="vis-card featured">
+      <div class="vis-media">
+        <img src="img/print500/plate-234.webp" alt="234件大滿貫盤：216普通版頂加18個一體AirTag殼" loading="lazy">
+        <span class="vis-badge">234 件 · 6 日 2 時 52 分</span>
       </div>
-      <div class="risk-box">
-        <strong>注意：</strong>全部 18 條柱由 Z=2.4 到 61.2 mm 共 24 個頂面高度都經程式確認有 Ironing（18/18 柱全中，合共 432 個頂面）；但<strong>每件朝下貼住 PETG 嘅底面永遠唔會熨</strong>，拆走 PETG 後底面質感靠 0 mm Z 隙決定，要印小試盤睇實物。
+      <div class="vis-body">
+        <div class="kicker">② 234 件大滿貫混合盤</div>
+        <h3 class="vis-title">216 普通版最頂加印 18 個一體 AirTag 殼</h3>
+        <div class="spec-pills">
+          <span class="sp ok">4 槽一次過印齊</span>
+          <span class="sp">AirTag 殼 0 支撐</span>
+          <span class="sp warn">頂排正面貼 PETG 待實測</span>
+        </div>
+        <p class="vis-foot">黑 1,222 g ＋ 夜光 811 g ＋ PETG 521 g。平印純一體 AirTag 殼亦可單盤 18 件（7h36m）。</p>
+        <button type="button" class="vis-btn" onclick="jump3d(2)">喺上面 3D 睇第 13 層頂排 ↑</button>
       </div>
-    </div>
+    </article>
+
+    <article class="vis-card">
+      <div class="vis-media">
+        <img src="img/print500/plate-slide9.webp" alt="同盤燕尾滑蓋 AirTag 殼 9 套全盤" loading="lazy">
+        <span class="vis-badge">9 套 · 8 小時 54 分</span>
+      </div>
+      <div class="vis-body">
+        <div class="kicker">③ 對照：燕尾滑蓋 9 套全盤</div>
+        <h3 class="vis-title">9 背托 ＋ 9 雙色凸字面板同盤免支撐</h3>
+        <div class="spec-pills">
+          <span class="sp ok">無 PLA 斷爪風險</span>
+          <span class="sp">保留原裝凸字</span>
+          <span class="sp warn">500 套要 56 盤</span>
+        </div>
+        <p class="vis-foot">完全唔靠膠爪彎曲，穿鎖匙圈即鎖死；但較厚唔能疊印，適合做高單價限量版。</p>
+        <button type="button" class="vis-btn" onclick="jump3d(5)">喺上面 3D 睇 9 套全盤 ↑</button>
+      </div>
+    </article>
   </div>
 </section>
 
-<!-- SECTION 3: ARCHITECTURAL CROSS-SECTION & IRONING COMPARISON -->
+<!-- SECTION 3: 4 PILLARS + IRONING VISUAL BREAKDOWN -->
 <section id="sec-iron" class="blk">
   <div class="sec-head">
-    <div class="kicker">一圖睇懂四柱防跣 ＋ 熨平選項比較</div>
-    <h2>點解要四條柱？「全部頂面熨平」比其他模式多幾多鐘？</h2>
-    <p>PETG 同 PLA 唔黏合，好處係好易拆，但壞處係噴咀印上一層嗰陣好易將成塊新件推跣。四條側邊 PLA 直柱就係用嚟「釘實」每一層嘅起筆位。</p>
+    <div class="kicker">圖解四柱防跣 ＋ 全部頂面熨平</div>
+    <h2>3D 拆解 vs 剖面標尺：四柱點釘實每一層、熨平實際熨咗邊度？</h2>
   </div>
 
   <div class="two-col">
     <div class="svg-card">
+      <div class="kicker">真實 3D 單格拆解（橙＝PETG 夾心 · 青＝熨平面 · 綠＝4 柱幼耳）</div>
+      <img class="cutaway-img" src="img/print500/pillars-ironing.webp" alt="單格四柱加 PETG 夾心同全頂面熨平 3D 拆解圖" loading="lazy">
+      <div class="spec-pills">
+        <span class="sp ok">層距 5.2 mm</span>
+        <span class="sp">4 柱 1.25×3.2 mm</span>
+        <span class="sp">幼耳 0.58×0.4 mm</span>
+        <span class="sp">Z 隙 0 mm</span>
+      </div>
+      <button type="button" class="vis-btn" onclick="jump3d(1)">喺上面 3D 拉桿拆開睇 ↑</button>
+    </div>
+
+    <div class="svg-card">
       <div class="kicker">側面剖面標尺（單一 5.2 mm 層距放大）</div>
       <svg viewBox="0 0 560 360" role="img" aria-label="四柱加 PETG 夾心同全頂面熨平剖面示意圖">
         <rect width="560" height="360" rx="12" fill="#152028"/>
-        <!-- Grid faint -->
         <g stroke="#243540" stroke-width="1">
           <line x1="40" y1="310" x2="520" y2="310"/>
           <line x1="40" y1="230" x2="520" y2="230" stroke-dasharray="4 4"/>
@@ -455,57 +511,34 @@ footer{
           <line x1="40" y1="126" x2="520" y2="126" stroke-dasharray="4 4"/>
           <line x1="40" y1="54" x2="520" y2="54" stroke-dasharray="4 4"/>
         </g>
-
-        <!-- Left & Right PLA vertical columns -->
         <rect x="66" y="42" width="24" height="268" rx="3" fill="#3b4954" stroke="#9fb3bf" stroke-width="1.5"/>
         <rect x="356" y="42" width="24" height="268" rx="3" fill="#3b4954" stroke="#9fb3bf" stroke-width="1.5"/>
-        <!-- Column color bands (follow layer) -->
         <rect x="67" y="126" width="22" height="104" fill="#baf56b" opacity=".55"/>
         <rect x="357" y="126" width="22" height="104" fill="#baf56b" opacity=".55"/>
-
-        <!-- Bottom piece #1 body (Z 0..2.4) -->
         <rect x="108" y="230" width="230" height="80" rx="4" fill="#2d3840" stroke="#7c8f9c" stroke-width="1.5"/>
-        <!-- Ears for piece #1 (Z 0..0.4) -->
         <rect x="88" y="294" width="22" height="14" fill="#6ee7b7"/>
         <rect x="336" y="294" width="22" height="14" fill="#6ee7b7"/>
-
-        <!-- Piece #1 Base Top Ironing line (Z 2.4) -->
         <line x1="110" y1="229" x2="148" y2="229" stroke="#38bdf8" stroke-width="5"/>
         <line x1="298" y1="229" x2="336" y2="229" stroke="#38bdf8" stroke-width="5"/>
-
-        <!-- Piece #1 Raised letters (Z 2.4..4.0) -->
         <rect x="148" y="178" width="32" height="52" rx="2" fill="#baf56b" stroke="#6c9a30"/>
         <rect x="192" y="178" width="32" height="52" rx="2" fill="#baf56b" stroke="#6c9a30"/>
         <rect x="236" y="178" width="32" height="52" rx="2" fill="#baf56b" stroke="#6c9a30"/>
         <rect x="276" y="178" width="22" height="52" rx="2" fill="#baf56b" stroke="#6c9a30"/>
-
-        <!-- Piece #1 Letter Top Ironing (Z 4.0) -->
         <line x1="148" y1="177" x2="180" y2="177" stroke="#38bdf8" stroke-width="5"/>
         <line x1="192" y1="177" x2="224" y2="177" stroke="#38bdf8" stroke-width="5"/>
         <line x1="236" y1="177" x2="268" y2="177" stroke="#38bdf8" stroke-width="5"/>
         <line x1="276" y1="177" x2="298" y2="177" stroke="#38bdf8" stroke-width="5"/>
-
-        <!-- Support sandwich between piece #1 and #2 -->
-        <!-- Lower PETG around letters (Z 2.6..2.8) & on top of letters (Z 4.2..4.4) -->
         <rect x="112" y="214" width="34" height="13" fill="#f59e0b" opacity=".9"/>
         <rect x="300" y="214" width="34" height="13" fill="#f59e0b" opacity=".9"/>
         <rect x="112" y="162" width="222" height="14" fill="#f59e0b" opacity=".92"/>
-        <!-- Middle PLA support core (Z 4.4..4.8 & around letters) -->
         <rect x="112" y="176" width="34" height="38" fill="#64748b" opacity=".7"/>
         <rect x="300" y="176" width="34" height="38" fill="#64748b" opacity=".7"/>
         <rect x="112" y="144" width="222" height="18" fill="#64748b" opacity=".82"/>
-        <!-- Upper PETG top interface (Z 4.8..5.2, Z gap = 0) -->
         <rect x="112" y="128" width="222" height="16" fill="#f59e0b" opacity=".95"/>
-
-        <!-- Upper piece #2 body (Z 5.2..7.6) -->
         <rect x="108" y="54" width="230" height="74" rx="4" fill="#2d3840" stroke="#7c8f9c" stroke-width="1.5"/>
-        <!-- Ears for piece #2 (Z 5.2..5.6) -->
         <rect x="88" y="112" width="22" height="14" fill="#6ee7b7"/>
         <rect x="336" y="112" width="22" height="14" fill="#6ee7b7"/>
-        <!-- Piece #2 top ironing -->
         <line x1="110" y1="53" x2="336" y2="53" stroke="#38bdf8" stroke-width="5"/>
-
-        <!-- Callout labels on right -->
         <g fill="#e6efec" font-size="12.5" font-family="-apple-system,PingFang HK,sans-serif">
           <text x="394" y="62" fill="#38bdf8" font-weight="700">上件牌底頂面熨平</text>
           <text x="394" y="88">第 2 層匙扣（底 2.4 mm）</text>
@@ -519,76 +552,107 @@ footer{
           <text x="394" y="274">第 1 層牌底 2.4 mm</text>
           <text x="394" y="305" fill="#9fb3bf">直柱 1.25×3.2 mm（全 PLA）</text>
         </g>
-
-        <!-- Pitch dimension arrow on far left -->
         <g stroke="#baf56b" stroke-width="1.5">
           <line x1="28" y1="128" x2="28" y2="310"/>
           <line x1="22" y1="128" x2="34" y2="128"/>
           <line x1="22" y1="310" x2="34" y2="310"/>
         </g>
         <text x="20" y="222" fill="#baf56b" font-size="12" font-weight="700" transform="rotate(-90 20 222)" text-anchor="middle">層距 5.2 mm</text>
-
-        <!-- Bottom note -->
-        <text x="280" y="344" fill="#9fb3bf" font-size="12" text-anchor="middle">拆件：剪斷四粒 0.58 mm 幼耳 → 橙色 PETG 接觸面同 PLA 唔黏合，一剝即分離</text>
+        <text x="280" y="344" fill="#9fb3bf" font-size="12" text-anchor="middle">拆件：剪斷四粒幼耳 → 橙色 PETG 同 PLA 唔黏，一剝分離</text>
       </svg>
-      <p style="font-size:14px;color:var(--muted)">
-        <span class="tag-f">FACT</span>一盤 216 件共 864 個幼耳（500 件共 2,000 個），若每個修邊 5 秒，500 件額外人手修耳約 2 小時 47 分（未計剝支撐）。黑底實心版 G-code 實查改外牆先行後 198/198 件離床首筆由柱向內拉 0.753 mm（輕量混色版亦確認 198/198 件離床首筆由柱位開印），但是否真係唔甩仍須試印。
-      </p>
     </div>
+  </div>
 
-    <div class="svg-card">
-      <div class="kicker">同一盤 216 件（18% 輕量混色）4 種熨平設定實切對比</div>
-      <div class="iron-list" id="ironCompare"></div>
-      <p style="font-size:14px;color:var(--muted);margin-top:auto">
-        <span class="tag-f">FACT</span>切片熨面參數：30 mm/s · 線距 0.15 mm · 流量 10%。<br>
-        <span class="tag-u">UNKNOWN</span>夜光 PLA 熨完會唔會反而變暗、拖黑邊或起毛，須以 2×2 小試盤並排實測。
-      </p>
+  <div class="svg-card" style="margin-top:14px">
+    <div class="kicker">同一盤 216 件（18% 輕量混色）4 種熨平設定時間條對比</div>
+    <div class="iron-list" id="ironCompare"></div>
+    <div class="vis-foot">
+      <span class="tag-f">FACT</span>一盤 216 件共 864 粒幼耳（500 件 2,000 粒），改外牆先行後 198/198 離床件首筆由柱位開印；切片熨面 30 mm/s · 線距 0.15 mm · 流量 10%。<span class="tag-u">未試印</span>夜光 PLA 熨面效果須 2×2 實測。
     </div>
   </div>
 </section>
 
-<!-- SECTION 4: AMS 4-SLOT & 500-PC PRODUCTION CALCULATOR -->
-<section id="sec-ams" class="blk">
+<!-- SECTION 4: REAL G-CODE MICROSCOPE -->
+<section id="sec-gcode" class="blk">
   <div class="sec-head">
-    <div class="kicker">4 槽 AMS 配料同 500 個排產計算</div>
-    <h2>點解實心混色會爆卷？揀好方案即睇每盤幾耐、買幾多卷料</h2>
-    <p>X1E 配一部 4 槽 AMS，其中一槽要放 PETG 接觸面，所以黑 PLA 同夜光 PLA 只得其中一款可以擺兩卷開自動續料（Auto-Refill），另一款單盤必須控制在 1,000 g 以內（穩陣線 900 g）。</p>
+    <div class="kicker">Bambu Studio 真實 G-code 走線實證</div>
+    <h2>顯微鏡逐層睇：第 12–26 層真實噴咀走線（15,385 段）</h2>
   </div>
 
-  <!-- AMS Visual -->
-  <div class="ams-tabs" id="amsTabs"></div>
-  <div class="ams-slots" id="amsSlots"></div>
-  <p id="amsNote" style="font-size:14px;color:var(--muted);margin:10px 0 24px"></p>
+  <div class="gcode-grid">
+    <div class="gcode-stage">
+      <canvas id="cvGcode" aria-label="Bambu Studio 單件真實切片走線圖"></canvas>
+      <div class="slider-row" style="margin-top:10px">
+        <span>L12</span>
+        <input id="slLayer" type="range" min="12" max="26" step="1" value="12" aria-label="G-code 層數">
+        <span>L26</span>
+      </div>
+      <div class="layer-pills" id="layerPills">
+        <button type="button" data-l="12" class="on">L12 牌底熨平</button>
+        <button type="button" data-l="13">L13 下 PETG</button>
+        <button type="button" data-l="17">L17 支撐芯</button>
+        <button type="button" data-l="20">L20 凸字熨平</button>
+        <button type="button" data-l="21">L21 字頂 PETG</button>
+        <button type="button" data-l="26">L26 上件底 PETG</button>
+      </div>
+    </div>
 
-  <!-- 500-piece Production Calculator -->
-  <div class="kicker" style="margin-bottom:8px">500 個生產方案互動試算（全數由 Bambu Studio 2.9.2.65 實切累加，假設兩色 50/50 各 250 件）</div>
+    <div class="stage-info">
+      <div class="kicker">層級解讀</div>
+      <h3 id="gcTitle">第 12 層 · Z = 2.4 mm</h3>
+      <div class="fact-line" id="gcStat"></div>
+      <p class="desc-txt" id="gcDesc"></p>
+      <div class="legend-list">
+        <span class="swatch"><i class="dot" style="background:#38bdf8"></i>Ironing 熨平</span>
+        <span class="swatch"><i class="dot" style="background:#f59e0b"></i>PETG 接觸面</span>
+        <span class="swatch"><i class="dot" style="background:#94a3b8"></i>PLA 過渡層</span>
+        <span class="swatch"><i class="dot" style="background:#475569"></i>PLA 支撐芯</span>
+        <span class="swatch"><i class="dot" style="background:#baf56b"></i>四條直柱</span>
+      </div>
+      <div class="risk-box">
+        <strong>實查重點：</strong>18/18 柱全部 24 個頂面高度（432 面）全中 Ironing；但<strong>朝下貼 PETG 嘅底面唔會熨</strong>，質感靠 0 mm Z 隙，要試印睇實物。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: AMS 4-SPOOL VISUAL + 500-PC CALCULATOR -->
+<section id="sec-ams" class="blk">
+  <div class="sec-head">
+    <div class="kicker">4 槽 AMS 配料圖解 ＋ 500 個排產計算</div>
+    <h2>睇圖即明點解實心混色會爆卷，同 500 件每盤點排</h2>
+  </div>
+
+  <div class="ams-tabs" id="amsTabs"></div>
+  <div class="ams-svg-box" id="amsSvgWrap"></div>
+  <div class="ams-slots" id="amsSlots"></div>
+  <p id="amsNote" style="font-size:13.5px;color:var(--muted);margin:8px 0 22px"></p>
+
+  <div class="kicker" style="margin-bottom:8px">500 件排產試算（假設兩色各 250 件 · 全實切累加）</div>
   <div class="calc-tabs" id="calcTabs"></div>
   <div class="calc-panel">
-    <h3 id="calcTitle" style="font-size:20px"></h3>
-    <p id="calcSub" style="font-size:14px;color:var(--muted);margin-top:4px"></p>
+    <h3 id="calcTitle" style="font-size:18px"></h3>
+    <p id="calcSub" style="font-size:13.5px;color:var(--muted);margin-top:3px"></p>
     <div class="calc-kpis" id="calcKpis"></div>
-    <div class="kicker" style="margin-top:12px">每盤明細（零暫停、一次開印到收板）</div>
+    <div class="kicker" style="margin-top:10px">每盤堆疊高度同用料明細（左條示範高度比例）</div>
     <div class="plate-list" id="calcPlates"></div>
-    <div class="risk-box" id="calcNote" style="margin-top:14px"></div>
+    <div class="risk-box" id="calcNote" style="margin-top:12px"></div>
   </div>
 
   <details>
-    <summary>展開全部 28 組 Bambu Studio 2.9.2.65 離線實切原始數據表</summary>
-    <p style="font-size:14px;color:var(--muted);margin:8px 0 12px">
-      以下全部係本機 Bambu Studio 實切 <code>result.json</code> 讀回值（密度：黑 SUNLU PLA+ 2.0 1.21、夜光 PLA 估 1.26、PETG 1.25 g/cm³；跨料清料量 800 mm³；未計換板、續卷延誤、拆件及失敗損耗）。
-    </p>
+    <summary>展開全部 28 組 Bambu Studio 2.9.2.65 原始切片數據表</summary>
     <div class="tbl-wrap">
       <table>
         <thead>
           <tr>
             <th>切片方案</th>
-            <th>預計機時</th>
+            <th>機時</th>
             <th>黑 PLA (g)</th>
-            <th>夜光 PLA (g)</th>
+            <th>夜光 (g)</th>
             <th>PETG (g)</th>
-            <th>換料次</th>
-            <th>熨平時數</th>
-            <th>高度 (mm)</th>
+            <th>換料</th>
+            <th>熨平</th>
+            <th>高 (mm)</th>
           </tr>
         </thead>
         <tbody id="allSlicesBody"></tbody>
@@ -597,127 +661,223 @@ footer{
   </details>
 </section>
 
-<!-- SECTION 5: AIRTAG 3-WAY COMPARISON -->
+<!-- SECTION 6: AIRTAG 3-WAY VISUAL COMPARISON -->
 <section id="sec-airtag" class="blk">
   <div class="sec-head">
-    <div class="kicker">AirTag 外殼三款設計橫向對比（全數只賣外殼，客人自備 Apple AirTag）</div>
-    <h2>一體六爪 vs 同盤燕尾滑蓋 vs 上輪「香城趟閘」點揀？</h2>
-    <p>三款都核對過 Apple 首代 AirTag 官方機構圖（Ø31.9 × 8.0 mm、發聲避讓區 Ø25.75 mm、金屬避讓區 Ø37.31 mm）。前兩款可以<strong>單機 4 槽一次過全盤印齊</strong>；第三款防跌防搖最好但要額外配軟膠內圈（TPU/矽膠）。</p>
+    <div class="kicker">AirTag 外殼三款設計圖文並排（只賣殼，客自備 AirTag）</div>
+    <h2>三款 AirTag 結構點揀？一眼睇清外觀、零件同風險</h2>
   </div>
 
-  <div class="tbl-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>比較項目</th>
-          <th>方案 A：一體六爪背面撳入（本輪新增）</th>
-          <th>方案 B：同盤兩件燕尾滑蓋（本輪新增）</th>
-          <th>方案 C：香城趟閘後裝內膽（上輪首選）</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>可否一次同盤印齊？</strong></td>
-          <td><strong>可以（最慳盤）</strong>：單層 18 件 / 盤（7h36m）；更可放 216 普通版最頂一次印 <strong>234 件</strong>（146h52m）。</td>
-          <td><strong>可以</strong>：一盤同時印 9 背托 ＋ 9 雙色面板＝9 套（8h54m），0 支撐。</td>
-          <td><strong>唔可以純 4 槽一次過</strong>：硬托＋內膽＋栓外，另需 TPU 或成形矽膠內圈防搖。</td>
-        </tr>
-        <tr>
-          <td><strong>零件數 / 五金</strong></td>
-          <td><strong>1 件全一體</strong>，0 螺絲、0 膠水、0 軟圈（外加 1 個鎖匙圈）。</td>
-          <td>2 件（背托＋面板），靠鎖匙圈（OD25×1.6 mm）穿入鎖住防抽出。</td>
-          <td>多件（硬托＋趟閘栓＋可拆內膽＋TPU/矽膠內圈＋定位墊）。</td>
-        </tr>
-        <tr>
-          <td><strong>正面外觀與高度</strong></td>
-          <td><strong>反轉貼床印</strong>（正面齊平嵌入式 0.6 mm 雙色字，非凸字）；總高 <strong>9.2 mm</strong>（最薄）。</td>
-          <td><strong>保留原裝 1.6 mm 凸字</strong> ＋ 全頂面熨平；總高 13.4 mm。</td>
-          <td>保留原裝 1.6 mm 凸字；連把手最高約 <strong>15.8 mm</strong>（較厚）。</td>
-        </tr>
-        <tr>
-          <td><strong>幾何驗證結果<br>(CAD 模擬)</strong></td>
-          <td><span class="tag-f">FACT</span>修訂版 <code>mono4</code> 入座 0.0 mm³ 重疊；X ±0.11 / Y ±0.14 / Z -0.04~+0.17 mm；上下留 42° 手指推口。</td>
-          <td><span class="tag-f">FACT</span><code>proof.log</code> 125 點滑移 0 碰撞；裝圈後面板移 1.5 mm 已撞圈鎖死；底聲窗 Ø27.4 &gt; 25.75 mm。</td>
-          <td><span class="tag-f">FACT</span>49+61+121 點動作 0 重疊；未撥掣扭 1.0°–1.9° 即擋；加軟墊後理論游隙 ≤0.11 mm。</td>
-        </tr>
-        <tr>
-          <td><strong>最大未試印風險</strong></td>
-          <td><span class="tag-u">高風險位</span>撳入嗰下 6 隻卡耳每邊要向外彈開 <strong>~0.4 mm</strong>；FDM PLA 層紋向受拉易白化或斷耳；換電需由推口頂出。</td>
-          <td><span class="tag-u">中風險位</span>500 套要 56 盤（495 小時、8.1 kg 黑料）；拆走匙圈後無第二道鎖；盒內 ~0.3 mm 空位可能輕微有聲。</td>
-          <td><span class="tag-u">工藝位</span>軟膠件組裝工時、外購成本及 15.8 mm 放褲袋手感未實測；未計整套 500 個機時。</td>
-        </tr>
-        <tr>
-          <td><strong>第一步小試建議</strong></td>
-          <td>先印 <code>final2x0</code>（2 件，<strong>1h 25m</strong>）用真機反覆撳入拆出 10 次驗卡爪！</td>
-          <td>印 1 套背托＋面板，試裝真機、穿匙圈搖晃聽聲同試拉。</td>
-          <td>印硬托＋TPU 內圈單套樣辦，按 1 米跌落同換電線驗證。</td>
-        </tr>
-      </tbody>
-    </table>
+  <div class="airtag-grid">
+    <article class="airtag-card featured">
+      <div class="vis-media">
+        <img src="img/print500/airtag-a-claws.webp" alt="方案 A 一體六爪背面撳入 AirTag 殼 3D 圖" loading="lazy">
+        <span class="vis-badge">方案 A · 最薄 9.2 mm</span>
+      </div>
+      <div class="vis-body">
+        <div class="kicker">一體六爪背面撳入（本輪新增）</div>
+        <h3 class="vis-title">單件全一體 · 免螺絲 · 0 支撐</h3>
+        <div class="spec-pills">
+          <span class="sp ok">單盤 18 件 (7h36m)</span>
+          <span class="sp ok">可放 234 盤頂</span>
+          <span class="sp">正面齊平嵌字</span>
+          <span class="sp warn">卡耳撳入彈開 0.4mm</span>
+        </div>
+        <p class="vis-foot">CAD 對 Apple 機構圖入座 0 重疊。最關鍵要印 2 件實測 PLA 卡耳反覆撳入會唔會白化或啪斷。</p>
+        <button type="button" class="vis-btn" onclick="jump3d(3)">喺上面 3D 試撳入 AirTag ↑</button>
+      </div>
+    </article>
+
+    <article class="airtag-card">
+      <div class="vis-media">
+        <img src="img/print500/airtag-b-slide.webp" alt="方案 B 同盤兩件燕尾滑蓋 AirTag 殼 3D 圖" loading="lazy">
+        <span class="vis-badge">方案 B · 13.4 mm</span>
+      </div>
+      <div class="vis-body">
+        <div class="kicker">同盤兩件燕尾滑蓋（本輪新增）</div>
+        <h3 class="vis-title">保留原裝凸字 · 穿鎖匙圈鎖死</h3>
+        <div class="spec-pills">
+          <span class="sp ok">單盤 9 套 (8h54m)</span>
+          <span class="sp ok">0 膠爪變形風險</span>
+          <span class="sp">125 點滑移 0 撞</span>
+          <span class="sp warn">500 套要 56 盤</span>
+        </div>
+        <p class="vis-foot">唔怕斷耳，穿匙圈後移 1.5mm 即鎖死；代價係拆圈後冇第二道鎖，且 500 套機時 495h。</p>
+        <button type="button" class="vis-btn" onclick="jump3d(4)">喺上面 3D 試推開滑蓋 ↑</button>
+      </div>
+    </article>
+
+    <article class="airtag-card">
+      <div class="vis-media contain">
+        <img src="img/print500/airtag-c-gate.webp" alt="方案 C 香城趟閘後裝內膽拆裝示意圖" loading="lazy">
+        <span class="vis-badge">方案 C · 15.8 mm</span>
+      </div>
+      <div class="vis-body">
+        <div class="kicker">香城趟閘後裝內膽（上輪首選）</div>
+        <h3 class="vis-title">雙重防跌防搖 · 獨立內膽換電</h3>
+        <div class="spec-pills">
+          <span class="sp ok">防跌防搖最佳</span>
+          <span class="sp">保留原裝凸字</span>
+          <span class="sp warn">需外配 TPU/矽膠圈</span>
+          <span class="sp warn">唔能純 4 槽一次印</span>
+        </div>
+        <p class="vis-foot">體驗最好、唔使拆匙圈換電；但要另配軟膠圈同組裝工時，較適合精品高價線。</p>
+      </div>
+    </article>
   </div>
+
+  <details>
+    <summary>展開 AirTag 三方案詳細規格對照表</summary>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>方案 A：一體六爪</th>
+            <th>方案 B：燕尾滑蓋</th>
+            <th>方案 C：香城趟閘</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>一次同盤？</strong></td><td>✅ 18件/盤 (7h36m) 或 234 混合盤</td><td>✅ 9套/盤 (8h54m)，0支撐</td><td>❌ 硬件外另需 TPU/矽膠軟圈</td></tr>
+          <tr><td><strong>零件數</strong></td><td>1 件（＋鎖匙圈）</td><td>2 件（背托＋面板＋匙圈）</td><td>硬托＋栓＋內膽＋軟圈＋墊</td></tr>
+          <tr><td><strong>正面與厚度</strong></td><td>反轉貼床嵌字 · 9.2 mm</td><td>原裝 1.6mm 凸字 · 13.4 mm</td><td>原裝 1.6mm 凸字 · 15.8 mm</td></tr>
+          <tr><td><strong>CAD 驗證</strong></td><td>mono4 入座 0.0mm³ 重疊；游隙 ±0.11–0.14mm</td><td>125 點滑移 0 撞；聲窗 Ø27.4mm</td><td>49+61+121 點 0 撞；游隙 ≤0.11mm</td></tr>
+          <tr><td><strong>主要風險</strong></td><td>撳入卡耳向外讓 ~0.4mm，PLA 恐白化斷裂</td><td>500 套要 56 盤 (8.1kg 黑料)；盒內 ~0.3mm 空位</td><td>外購軟圈成本、組裝時間、15.8mm 厚度</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
 </section>
 
-<!-- SECTION 6: PROGRESSIVE TEST PRINT & UNVERIFIED BOUNDARIES -->
+<!-- SECTION 7: 3 VISUAL TEST PRINTS ON X1E BED -->
 <section id="sec-test" class="blk">
   <div class="sec-head">
-    <div class="kicker">落機前安全路線圖（千祈唔好一嚟開 5 日盤！）</div>
-    <h2>建議先跑 3 個小試盤（總共唔使 10 個鐘），驗晒先決定量產</h2>
-    <p>以下試印時間全部經 Bambu Studio 實切確認。每個小試過關先加高，減少炒一盤蝕 2 kg 料同 5 日機時嘅風險。</p>
+    <div class="kicker">落機前先跑 3 個小試盤（共 ~9.5 小時，唔好一嚟開 5 日盤）</div>
+    <h2>印床佈局圖 ＋ 驗收清單：過關先加高上大盤</h2>
   </div>
 
   <div class="step-grid">
-    <div class="step-card">
-      <span class="step-num">第 1 步 · 普通版小試（2h 56m）</span>
-      <h3>2 位 × 2 層＝4 件（黑底＋夜光底各半）</h3>
-      <p><strong>切片：</strong><code>w_pin_2_2_B_topmixblklight</code> · 黑 21 g / 夜光 21 g / PETG 8 g。<br>
-      <strong>要驗：</strong>① 上層首筆拉唔拉得住四柱；② PETG 拆唔拆得甩、有冇黐花底面；③ 全頂面熨平（30 mm/s）對夜光字同黑底靚唔靚；④ 18% 填充夠唔夠實淨、照燈會唔會透出網格。</p>
-    </div>
-    <div class="step-card">
-      <span class="step-num">第 2 步 · AirTag 殼小試（1h 25m）</span>
-      <h3>單層 2 件一體六爪殼（1 黑底＋1 夜光底）</h3>
-      <p><strong>切片：</strong><code>final2x0</code> · 黑 11 g / 夜光 12 g / PETG 0 g。<br>
-      <strong>要驗：</strong>① 用真 AirTag 撳入，6 隻卡耳向外讓位 0.4 mm 有冇白化或裂開；② 反覆裝拆 10 次會唔會鬆；③ 搖晃有冇聲、發聲清唔清；④ 反轉貼床嗰面文字齊唔齊整。</p>
-    </div>
-    <div class="step-card">
-      <span class="step-num">第 3 步 · 頂層混合試印（5h 03m）</span>
-      <h3>2 位 × 2 層普通 ＋ 頂層 2 個 AirTag 殼</h3>
-      <p><strong>切片：</strong><code>final2x2</code> · 黑 37 g / 夜光 31 g / PETG 15 g。<br>
-      <strong>要驗：</strong>放喺普通版最頂嗰個 AirTag 殼，因為正面反轉落喺 PETG 接觸面（唔係貼平滑印床），正面文字外觀同光潔度接唔接受到。</p>
-    </div>
-    <div class="step-card">
-      <span class="step-num">第 4 步 · 放大前必查 AMS 夜光進料</span>
-      <h3>36 件（18h 51m）→ 108 件（65h 01m）→ 滿盤</h3>
-      <p><strong>風險提醒：</strong>Bambu 官方提醒夜光 PLA 較粗糙，長印易磨損或斷續送料；而且 1 卷夜光要靠單槽頂足 5 日半。中試確認 0 甩柱、0 斷塔、0 卡料先開 216 / 234 件滿盤。</p>
-    </div>
+    <!-- Test 1 -->
+    <article class="test-card">
+      <div class="bed-wrap">
+        <svg viewBox="0 0 240 176" role="img" aria-label="小試盤 1：2×2 普通版 X1E 印床佈局">
+          <rect x="38" y="8" width="164" height="142" rx="8" fill="#1d2b35" stroke="#475569" stroke-width="1.5"/>
+          <rect x="44" y="126" width="14" height="18" rx="2" fill="#ef4444" opacity=".85"/>
+          <rect x="44" y="90" width="22" height="30" rx="2" fill="#f59e0b"/>
+          <!-- 2 pieces x 2 layers -->
+          <g transform="translate(86,52)">
+            <rect x="0" y="12" width="32" height="42" rx="4" fill="#334155" stroke="#94a3b8"/>
+            <rect x="4" y="6" width="32" height="42" rx="4" fill="#baf56b" stroke="#38bdf8" stroke-width="1.5"/>
+            <rect x="44" y="12" width="32" height="42" rx="4" fill="#334155" stroke="#94a3b8"/>
+            <rect x="48" y="6" width="32" height="42" rx="4" fill="#baf56b" stroke="#38bdf8" stroke-width="1.5"/>
+          </g>
+          <text x="120" y="25" fill="#cbd5e1" font-size="10.5" font-weight="700" text-anchor="middle">X1E 256×256 · 2位×2層 = 4件</text>
+          <text x="120" y="167" fill="#baf56b" font-size="10" font-weight="700" text-anchor="middle">2h 56m · 黑21g 夜光21g PETG 8g</text>
+        </svg>
+      </div>
+      <div class="test-body">
+        <span class="step-num">試 1 · 普通版疊印（2h 56m）</span>
+        <h3>驗四柱、PETG 拆件、全熨平同 18% 手感</h3>
+        <ul class="chk-list">
+          <li>上層起筆拉唔拉得住四條柱</li>
+          <li>PETG 剝開順唔順、底面花唔花</li>
+          <li>夜光字熨平觀感 ＋ 18% 透唔透網格</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Test 2 -->
+    <article class="test-card">
+      <div class="bed-wrap">
+        <svg viewBox="0 0 240 176" role="img" aria-label="小試盤 2：一體六爪 AirTag 殼 2 件佈局">
+          <rect x="38" y="8" width="164" height="142" rx="8" fill="#1d2b35" stroke="#475569" stroke-width="1.5"/>
+          <rect x="44" y="126" width="14" height="18" rx="2" fill="#ef4444" opacity=".85"/>
+          <rect x="44" y="100" width="20" height="20" rx="2" fill="#f59e0b"/>
+          <g transform="translate(82,56)">
+            <rect x="0" y="0" width="36" height="46" rx="5" fill="#334155" stroke="#f59e0b" stroke-width="1.5"/>
+            <circle cx="18" cy="24" r="11" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 3"/>
+            <rect x="48" y="0" width="36" height="46" rx="5" fill="#baf56b" stroke="#f59e0b" stroke-width="1.5"/>
+            <circle cx="66" cy="24" r="11" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 3"/>
+          </g>
+          <text x="120" y="25" fill="#cbd5e1" font-size="10.5" font-weight="700" text-anchor="middle">單層 0 支撐 · 1黑底 ＋ 1夜光底</text>
+          <text x="120" y="167" fill="#baf56b" font-size="10" font-weight="700" text-anchor="middle">1h 25m · 黑11g 夜光12g PETG 0g</text>
+        </svg>
+      </div>
+      <div class="test-body">
+        <span class="step-num">試 2 · 一體 AirTag 殼（1h 25m）</span>
+        <h3>真機連撳 10 次驗 6 隻 PLA 卡耳</h3>
+        <ul class="chk-list">
+          <li>撳入彈開 0.4mm 有冇白化或啪斷</li>
+          <li>連拆 10 次會唔會鬆、搖晃有冇聲</li>
+          <li>貼床反轉印正面字齊唔齊整</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Test 3 -->
+    <article class="test-card">
+      <div class="bed-wrap">
+        <svg viewBox="0 0 240 176" role="img" aria-label="小試盤 3：混合盤頂層加 AirTag 殼佈局">
+          <rect x="38" y="8" width="164" height="142" rx="8" fill="#1d2b35" stroke="#475569" stroke-width="1.5"/>
+          <rect x="44" y="126" width="14" height="18" rx="2" fill="#ef4444" opacity=".85"/>
+          <rect x="44" y="90" width="22" height="30" rx="2" fill="#f59e0b"/>
+          <g transform="translate(84,48)">
+            <rect x="0" y="18" width="34" height="44" rx="4" fill="#334155" stroke="#94a3b8"/>
+            <rect x="3" y="11" width="34" height="44" rx="4" fill="#baf56b" stroke="#94a3b8"/>
+            <rect x="6" y="4" width="34" height="44" rx="4" fill="#f472b6" stroke="#f59e0b" stroke-width="1.5"/>
+            <rect x="46" y="18" width="34" height="44" rx="4" fill="#334155" stroke="#94a3b8"/>
+            <rect x="49" y="11" width="34" height="44" rx="4" fill="#baf56b" stroke="#94a3b8"/>
+            <rect x="52" y="4" width="34" height="44" rx="4" fill="#f472b6" stroke="#f59e0b" stroke-width="1.5"/>
+          </g>
+          <text x="120" y="25" fill="#cbd5e1" font-size="10.5" font-weight="700" text-anchor="middle">4 普通 ＋ 頂層 2 AirTag 殼</text>
+          <text x="120" y="167" fill="#baf56b" font-size="10" font-weight="700" text-anchor="middle">5h 03m · 黑37g 夜光31g PETG 15g</text>
+        </svg>
+      </div>
+      <div class="test-body">
+        <span class="step-num">試 3 · 頂層混合外觀（5h 03m）</span>
+        <h3>驗頂層 AirTag 殼落 PETG 正面靚唔靚</h3>
+        <ul class="chk-list">
+          <li>粉紅頂層正面落喺 PETG 唔貼床</li>
+          <li>剝開 PETG 後字面光潔度接唔接受到</li>
+          <li>過關先開 234 件 6 日大滿貫盤</li>
+        </ul>
+      </div>
+    </article>
   </div>
 
-  <details open style="margin-top:20px">
-    <summary>未解決決定同未驗證邊界（要你拍板或實機驗證）</summary>
-    <div style="font-size:14px;margin-top:10px;display:flex;flex-direction:column;gap:8px">
-      <div><span class="tag-u">待決定 1</span><strong>普通版要「18% 輕量同盤混色（一盤各 108 件，3 盤 500 件）」定「100% 實心分色（一盤純黑底 216 ＋ 一盤純夜光底 216）」？</strong>（建議：先印 2h56m 小試摸實 18% 手感同透光先決定。）</div>
-      <div><span class="tag-u">待決定 2</span><strong>黑底夜光字 vs 夜光底黑字銷量比例</strong>目前未知，本頁全以 50/50（各 250 件）做範例。</div>
-      <div><span class="tag-u">待決定 3</span><strong>AirTag 殼首選方案 A（一體六爪）、方案 B（同盤燕尾滑蓋）定方案 C（香城趟閘＋TPU）？</strong>（建議：先花 1h25m 印 2 件方案 A 試卡爪強度，如果 PLA 卡爪太脆就轉方案 B 或 C。）</div>
-      <div><span class="tag-i">INFERENCE</span>所有 500 件總機時均按 Bambu Studio 單盤時間累加，未計換板、清床、續卷停頓、修剪 2,000 個幼耳、拆 PETG 及壞件補印。夜光料實際品牌與密度（暫按 1.26 g/cm³）未按實物秤重核對。兩代 AirTag 規格同為 Ø31.9×8.0 mm，但機構圖僅公開首代，未以二代真機實測。</div>
+  <div class="scale-banner">
+    <span class="tag-u">放大路線</span>
+    <strong>3 個小試 PASS</strong> ➔ 中試 36 件（18h51m）➔ 108 件（65h01m）➔ 滿盤 216 / 234 件（確認夜光料喺 AMS 唔卡料先開 5 日盤）。
+  </div>
+
+  <details>
+    <summary>未解決決定同未驗證邊界（3 條要你試印後拍板）</summary>
+    <div style="font-size:13.5px;margin-top:9px;display:flex;flex-direction:column;gap:7px">
+      <div><span class="tag-u">決定 1</span>普通版揀 <strong>18% 輕量混色（3 盤 500 件）</strong>定 <strong>100% 實心分色</strong>？（試 1 摸實手感拍板）</div>
+      <div><span class="tag-u">決定 2</span>兩色銷量比例（本頁暫按 50/50 各 250 件計算）。</div>
+      <div><span class="tag-u">決定 3</span>AirTag 殼揀<strong>方案 A 一體六爪</strong>、<strong>方案 B 燕尾滑蓋</strong>定<strong>方案 C 香城趟閘</strong>？（試 2 驗完卡爪拍板）</div>
+      <div><span class="tag-i">INFERENCE</span>總機時未計換板、清床、續卷延誤、剪 2,000 粒幼耳、剝支撐及損耗；夜光料密度暫按 1.26 g/cm³；AirTag 二代外觀規格相同但機構圖僅公開首代。</div>
     </div>
   </details>
 </section>
 
 <footer>
-  <div><strong>資料出處與狀態（全部公開連結已於 2026-12-27 以 curl -sIL 實測 200 ✓）：</strong></div>
+  <div><strong>資料出處（2026-12-27 實測 HTTP 200 ✓）：</strong></div>
   <div class="ref-list">
-    <a href="https://developer.apple.com/download/files/accessories/dimensional-drawings/airtag.pdf" target="_blank" rel="noopener">Apple 首代 AirTag 機構圖 (200 ✓)</a>
-    <a href="https://support.apple.com/en-gb/111847" target="_blank" rel="noopener">Apple AirTag 規格 (200 ✓)</a>
-    <a href="https://support.apple.com/en-gb/126203" target="_blank" rel="noopener">Apple AirTag (第 2 代) 規格 (200 ✓)</a>
-    <a href="https://wiki.bambulab.com/zh/ams/manual/ams-function-introduction" target="_blank" rel="noopener">Bambu AMS 自動續料說明 (200 ✓)</a>
-    <a href="https://wiki.bambulab.com/zh/filament/pla" target="_blank" rel="noopener">Bambu PLA / Glow 注意事項 (200 ✓)</a>
-    <a href="https://media.sunlu.com/prod/20260327/db37bba8-ada6-4671-8638-c25f489280dd.pdf?filename=SDS" target="_blank" rel="noopener">SUNLU PLA+ 2.0 密度 SDS (200 ✓)</a>
-    <a href="https://help.prusa3d.com/article/ironing_177488" target="_blank" rel="noopener">Prusa Ironing 原理說明 (200 ✓)</a>
-    <a href="https://blog.prusa3d.com/multicolor-printing-with-a-prusa-beginners-guide_110590/" target="_blank" rel="noopener">多料支撐接觸面說明 (200 ✓)</a>
-    <a href="https://cabinready.hk/zh/products/airtag-keychain" target="_blank" rel="noopener">Cabin Ready 香港參考 (200 ✓)</a>
-    <a href="https://www.leatherism.net/product-page/hhs-airtag-tri" target="_blank" rel="noopener">港產皮革參考 (200 ✓)</a>
-    <a href="https://www.belkin.com/uk/support-article/?articleNum=317947" target="_blank" rel="noopener">Belkin 兩半旋扣參考 (200 ✓)</a>
+    <a href="https://developer.apple.com/download/files/accessories/dimensional-drawings/airtag.pdf" target="_blank" rel="noopener">Apple AirTag 機構圖 (200 ✓)</a>
+    <a href="https://support.apple.com/en-gb/111847" target="_blank" rel="noopener">AirTag 規格 (200 ✓)</a>
+    <a href="https://support.apple.com/en-gb/126203" target="_blank" rel="noopener">AirTag 2 規格 (200 ✓)</a>
+    <a href="https://wiki.bambulab.com/zh/ams/manual/ams-function-introduction" target="_blank" rel="noopener">Bambu AMS 續料 (200 ✓)</a>
+    <a href="https://wiki.bambulab.com/zh/filament/pla" target="_blank" rel="noopener">Bambu Glow PLA 注意 (200 ✓)</a>
+    <a href="https://media.sunlu.com/prod/20260327/db37bba8-ada6-4671-8638-c25f489280dd.pdf?filename=SDS" target="_blank" rel="noopener">SUNLU PLA+ 2.0 SDS (200 ✓)</a>
+    <a href="https://help.prusa3d.com/article/ironing_177488" target="_blank" rel="noopener">Prusa Ironing (200 ✓)</a>
+    <a href="https://blog.prusa3d.com/multicolor-printing-with-a-prusa-beginners-guide_110590/" target="_blank" rel="noopener">多料接觸面 (200 ✓)</a>
+    <a href="https://cabinready.hk/zh/products/airtag-keychain" target="_blank" rel="noopener">Cabin Ready (200 ✓)</a>
+    <a href="https://www.leatherism.net/product-page/hhs-airtag-tri" target="_blank" rel="noopener">港產皮革 (200 ✓)</a>
+    <a href="https://www.belkin.com/uk/support-article/?articleNum=317947" target="_blank" rel="noopener">Belkin (200 ✓)</a>
   </div>
-  <div>本頁屬私下離線設計圖解（工作單 <code>utopia-print500-20261227</code>，2026-12-27），無對外發佈、無送印。上一版「香城趟閘」HTML 及試算檔完整凍結保留。</div>
+  <div>工作單 <code>utopia-print500-20261227</code> · 2026-12-27 · 離線實切與幾何模擬，未送印。</div>
 </footer>
 </main>
 
@@ -1366,11 +1526,50 @@ footer{
     const sc = AMS_SCENES[idx];
     [...el('amsTabs').children].forEach((b, i) => b.classList.toggle('on', i === idx));
     el('amsNote').textContent = sc.note;
+
+    // Render visual Bambu Lab 4-Spool AMS SVG
+    const svgSlots = sc.slots.map((x, i) => {
+      const cx = 78 + i * 135;
+      const pct = Math.min(1, x.used / x.cap);
+      const rOut = 44;
+      const rCore = 17;
+      const rRing = rCore + (rOut - rCore) * (0.28 + 0.72 * pct);
+      const strokeCol = x.over ? '#dc2626' : (x.col === '#2c353d' ? '#475569' : x.col);
+      const badgeBg = x.over ? '#dc2626' : '#145249';
+      const badgeTxt = x.over ? '超卷 ' + x.used.toFixed(0) + 'g ❌' : x.used.toFixed(0) + 'g';
+      return `
+        <g transform="translate(${cx},98)">
+          <rect x="-56" y="-66" width="112" height="148" rx="12" fill="#1e2b34" stroke="${x.over ? '#ef4444' : '#314452'}" stroke-width="${x.over ? 2.5 : 1.5}"/>
+          <text x="0" y="-48" fill="#9fb3bf" font-size="11" font-weight="700" text-anchor="middle">SLOT ${i+1}</text>
+          <circle cx="0" cy="4" r="${rOut}" fill="#0f171d" stroke="#334155" stroke-width="2"/>
+          <circle cx="0" cy="4" r="${rRing.toFixed(1)}" fill="${x.col}" stroke="${strokeCol}" stroke-width="2" opacity="0.95"/>
+          <circle cx="0" cy="4" r="${rCore}" fill="#141e25" stroke="#475569" stroke-width="1.5"/>
+          <rect x="-46" y="54" width="92" height="20" rx="10" fill="${badgeBg}"/>
+          <text x="0" y="68" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">${badgeTxt}</text>
+        </g>`;
+    }).join('');
+
+    const refillArrow = `
+      <path d="M 110 26 C 142 6, 152 6, 184 26" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#arrBlue)"/>
+      <rect x="108" y="4" width="80" height="17" rx="8" fill="#0ea5e9"/>
+      <text x="148" y="16" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">自動續料 ➔</text>`;
+
+    el('amsSvgWrap').innerHTML = `
+      <svg viewBox="0 0 560 202" role="img" aria-label="Bambu Lab 4 槽 AMS 裝料圖解">
+        <defs>
+          <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,1 L9,5 L0,9 z" fill="#38bdf8"/>
+          </marker>
+        </defs>
+        <rect x="6" y="6" width="548" height="190" rx="16" fill="#141e25" stroke="#2c3e4a" stroke-width="1.5"/>
+        ${svgSlots}
+        ${refillArrow}
+      </svg>`;
+
     el('amsSlots').innerHTML = sc.slots.map(x => {
       const pct = Math.min(100, (x.used / x.cap) * 100).toFixed(1);
       return `<div class="slot-card ${x.over ? 'over' : ''}">
-        <div class="slot-head"><span>${x.s}</span><span class="num">${x.used.toFixed(0)} / 1000 g</span></div>
-        <div class="slot-name">${x.name}</div>
+        <div class="slot-head"><span>${x.s} · ${x.name}</span><span class="num">${x.used.toFixed(0)} / 1000 g</span></div>
         <div class="spool-vis"><div class="spool-fill" style="width:${pct}%;background:${x.col}"></div></div>
         <div class="slot-grams">${x.txt}</div>
       </div>`;
@@ -1472,11 +1671,21 @@ footer{
     `;
     el('calcPlates').innerHTML = pl.items.map(it => {
       const v = S[it.k];
-      return `<div class="plate-card">
-        <strong>${it.desc}</strong>
-        單盤：<b>${v.hm}</b> · 高度 ${v.z_max} mm · 換料 ${v.switches} 次<br>
-        單盤料：黑 ${v.black_g.toFixed(1)} g ／ 夜光 ${v.glow_g.toFixed(1)} g ／ PETG ${v.petg_g.toFixed(1)} g
-        ${it.n > 1 ? `<br><span style="color:var(--teal)">× ${it.n} 盤小計：${fmtHM(v.sec*it.n)}</span>` : ''}
+      const hPct = Math.max(12, Math.min(100, Math.round(v.z_max / 72 * 100)));
+      const hasAirtagTop = it.k.includes('final18x12');
+      const isAirtagOnly = it.k.includes('final18x0') || it.k.includes('final14x0');
+      const isSlide = it.k.includes('case/');
+      const barCol = isAirtagOnly ? '#f472b6' : (isSlide ? '#60a5fa' : '#9ad848');
+      return `<div class="plate-card plate-vis-row">
+        <div class="plate-mini" aria-hidden="true">
+          <div class="plate-stack" style="height:${hPct}%;background:${hasAirtagTop ? 'linear-gradient(to bottom,#f472b6 0%,#f472b6 18%,#9ad848 18%,#9ad848 58%,#334155 58%,#334155 100%)' : (isAirtagOnly || isSlide ? barCol : 'linear-gradient(to bottom,#9ad848 0%,#9ad848 50%,#334155 50%,#334155 100%)')}"></div>
+          <span class="plate-z">${v.z_max}mm</span>
+        </div>
+        <div class="plate-body">
+          <strong>${it.desc}</strong>
+          <div class="plate-meta">單盤 <b>${v.hm}</b> · 換料 ${v.switches} 次 · 黑 ${v.black_g.toFixed(0)}g / 夜光 ${v.glow_g.toFixed(0)}g${v.petg_g > 0 ? ` / PETG ${v.petg_g.toFixed(0)}g` : ''}</div>
+          ${it.n > 1 ? `<div class="plate-sub">× ${it.n} 盤合計：${fmtHM(v.sec*it.n)}</div>` : ''}
+        </div>
       </div>`;
     }).join('');
     el('calcNote').textContent = pl.note;
@@ -1502,6 +1711,14 @@ footer{
       <td class="num">${v.z_max.toFixed(1)}</td>
     </tr>
   `).join('');
+
+
+  // Expose smooth jump to 3D stage from any visual card
+  window.jump3d = (idx) => {
+    selectMode(idx);
+    const sec = el('sec-3d');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   // Init (supports optional ?m=0..5&l=12..26&go=sec-id for deep linking & automated QA)
   window.addEventListener('resize', () => { resize3d(); renderGcode(Number(el('slLayer').value)); });
